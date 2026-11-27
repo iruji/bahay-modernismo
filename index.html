@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bahay Modernismo</title>
+  <!-- Fonts (fall back to Georgia if blocked): Abril Fatface = headings, Yellowtail = script labels, Lora = body -->
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lora:ital,wght@0,400;0,600;1,400&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar" id="topbar"></div>
+  <header class="top">
+    <a class="brand" href="#home">Bahay Modernismo</a>
+    <button class="menu" id="menu" aria-label="Menu" aria-expanded="false">Menu</button>
+    <nav id="nav">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#exhibit">Exhibit</a><a href="#galleries">Galleries</a><a href="#contact">Visit</a><a href="#tour" class="go">Virtual tour</a>
+    </nav>
+  </header>
+
+  <!-- Normal pages: one shows at a time, the rest are hidden. app.js fills them from content.js -->
+  <main>
+    <section class="page" id="home"></section>
+    <section class="page" id="about"></section>
+    <section class="page" id="exhibit"></section>
+    <section class="page" id="galleries"></section>
+    <section class="page" id="contact"></section>
+    <section class="page" id="tour"></section>
+  </main>
+  <footer class="foot" id="foot"></footer>
+
+  <!-- Order matters: content (text) -> furniture (drawings) -> app (behaviour) -->
+  <script src="js/content.js"></script>
+  <script src="js/furniture.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
