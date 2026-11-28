@@ -48,6 +48,12 @@ SITE.guidelines = [
    ------------------------------------------------------------ */
 // Shown when an object has no story written yet.
 const TODO = 'Placeholder. Add what visitors should know about this object.';
+/* A wall panel with a real image: [drawing, x, title, short text, image file].
+   It hangs on the wall in the 3D tour; tapping it opens the full image to read and zoom.
+   Example: poster(150, 'The Kitchen as a Technopolitical Space', 'images/panel-kitchen.jpg')
+   Put the image in the images folder (JPG, about 1800 px wide, under 600 KB).
+   Keep x under 270 on a front wall, and the image should be roughly square. */
+const poster = (x, title, image, text = 'Museum panel. Tap to read it in full.') => ['panel', x, title, text, image];
 const PH = 'Placeholder. Add a short label text describing the work, its context, and why it matters.';
 
 /* One object in a room: [drawing, x position 0-270, title, label text]
@@ -134,7 +140,7 @@ const FLOORS = [
   { id: 'third', level: 'Third Floor', name: 'Design & Living', galleries: [
     { id: 'g7', number: 'Gallery VII', title: 'Modern Living', theme: 'Furniture & Interiors', grid: [1, 1, 3, 2], color: '#F26B83', wall: '#FFF4E4', main: true,
       blurb: 'Placeholder. A reconstructed mid-century interior with furniture and household objects.',
-      items: [art('cabinet', 20, 'Sideboard', 'Designer Name', '1963', 'Narra and brass'), art('lamp', 130, 'Pendant Lamp', 'Designer Name', '1966', 'Spun aluminum'), ['sofa', 165]] },
+      items: [poster(150, 'The Kitchen as a Technopolitical Space', 'images/panel-kitchen.jpg'), art('cabinet', 20, 'Sideboard', 'Designer Name', '1963', 'Narra and brass'), art('lamp', 130, 'Pendant Lamp', 'Designer Name', '1966', 'Spun aluminum'), ['sofa', 165]] },
     { id: 'g8', number: 'Gallery VIII', title: 'Temporary Exhibitions', theme: 'Rotating', grid: [4, 1, 1, 3], color: '#35B8AB', wall: '#D5F0EC',
       blurb: 'Placeholder. A flexible space for rotating and special exhibitions.',
       items: [art('panel', 60, 'Featured Work', 'Artist Name', 'Year', 'Medium'), ['plant', 200]] },

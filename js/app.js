@@ -198,7 +198,8 @@ function walk(to) { // a door was tapped: 'exit' leaves the tour
 }
 
 function showTag(g) {
-  const [, , name, story] = ROOMS[room].items[g.dataset.i];
+  const [, , name, story, image] = ROOMS[room].items[g.dataset.i];
+  if (image) return openPanel(image, name); // a wall panel opens full size so it can be read
   $('#tag').innerHTML = `<button class="x" aria-label="Close">×</button><h3>${name}</h3><p>${story || TODO}</p>`;
   $('#tag').hidden = false;
 }
@@ -220,6 +221,18 @@ function setupLook() {
   v.addEventListener('click', (e) => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
 }
 
+/* ---------- Reading a wall panel (a full-screen viewer) ---------- */
+function openPanel(src, title) {
+  $('#lb-title').textContent = title;
+  $('#lb-img').src = src;
+  $('#lb-img').alt = `${title}, museum wall panel`;
+  $('#lb').classList.remove('zoom');
+  $('#lb').hidden = false;
+  document.body.style.overflow = 'hidden'; // keep the page behind from scrolling
+  $('#lb-x').focus();
+}
+function closePanel() { $('#lb').hidden = true; document.body.style.overflow = ''; }
+
 /* ---------- Wiring ---------- */
 // Friendly warnings in the browser console (press F12) if a room in content.js is set up wrong
 function checkRooms() {
@@ -236,6 +249,13 @@ function checkRooms() {
 function start() {
   checkRooms();
   buildPages();
+  document.body.insertAdjacentHTML('beforeend', `<div class="lb" id="lb" hidden role="dialog" aria-label="Wall panel">
+    <div class="lb-bar"><span id="lb-title"></span><button id="lb-x" aria-label="Close">×</button></div>
+    <div class="lb-body"><img id="lb-img" alt=""></div>
+    <p class="lb-hint">Tap the panel to zoom in or out. Scroll to read.</p></div>`);
+  $('#lb-x').onclick = closePanel;
+  $('#lb-img').onclick = () => $('#lb').classList.toggle('zoom');
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#lb').hidden) closePanel(); });
   HOUSE.forEach(addThumbs);
   $('#exhibit').addEventListener('click', (e) => { // small photo buttons swap the big photo
     const b = e.target.closest('.thumbs button'); if (!b) return;

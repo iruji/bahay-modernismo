@@ -33,6 +33,9 @@ const FURN = {
   tub:       x => R(x, 165, 100, 35, CRM) + R(x - 4, 158, 108, 8, PAP),
 };
 
+// A wall panel that shows a real image (see poster() in content.js): a cream frame with the picture inside
+const framed = (x, image) => R(x - 4, 32, 120, 112, CRM) + `<image href="${image}" x="${x}" y="36" width="112" height="104" preserveAspectRatio="xMidYMid meet"/>`;
+
 // Builds one room as an SVG picture: roof, back wall, floor, then the objects.
 // bare = true is the back wall for the 3D tour: just the wall and its objects (the tour has its own 3D floor and ceiling),
 // cut to the same shape as the wall so it fills it edge to edge.
@@ -44,9 +47,9 @@ function roomSVG(room, bare) {
       `<rect width="400" height="16" fill="${K}"/>` +
       `<rect y="200" width="400" height="40" fill="${CRM}"/>` +
       `<line x1="0" y1="200" x2="400" y2="200" stroke="${K}" stroke-width="3"/>`;
-  room.items.forEach(([type, x, name], i) => {
+  room.items.forEach(([type, x, name, , image], i) => {
     const click = name ? ` class="item" tabindex="0" role="button" aria-label="${name}"` : '';
-    s += `<g data-i="${i}"${click}>${(FURN[type] || (() => ''))(x)}</g>`; // an unknown drawing name is skipped, not a crash
+    s += `<g data-i="${i}"${click}>${image ? framed(x, image) : (FURN[type] || (() => ''))(x)}</g>`; // an unknown drawing name is skipped, not a crash
   });
   return s + '</svg>';
 }
