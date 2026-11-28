@@ -21,12 +21,22 @@
    no gaps, up to 6). The first one is the big photo. Rooms with
    no photo show their drawing instead.
 
+   ── FLOOR PLAN (the coloured blocks on the Exhibit page) ───
+   plan: [column, row, columns wide, rows tall]
+   The plan is a grid of 4 columns × 3 rows. Example: plan: [2, 1, 2, 1]
+   = starts in column 2, row 1, and is 2 columns wide and 1 row tall.
+   Rooms must not overlap. Leave the plan line out and the room is
+   simply not drawn on the plan (it still shows everywhere else).
+   Optional: color: '#F26B83' picks the block's colour (otherwise
+   pink, teal and yellow take turns).
+
    ── BLANK ROOM TO COPY ─────────────────────────────────────
    {
      id: 'pantry',                   // lowercase letters, numbers or -, different for every room
      title: 'Pantry',                // the name visitors see
      exhibit: true,                  // true = on the Exhibit page too; false = tour only
      wall: 'cream',                  // cream, mint, blush or sunny (colours are below)
+     plan: [1, 1, 1, 1],             // its block on the floor plan (see FLOOR PLAN above)
      description: 'Write one or two sentences about the room.',
      objects: [
        { draw: 'window', x: 40 },                                                 // no name = decoration only
@@ -37,6 +47,9 @@
 
 // Wall colours you can use in "wall:" (add your own, or type a hex code like '#FFF4E4')
 const WALLS = { cream: '#FFF4E4', mint: '#D5F0EC', blush: '#FFDDE3', sunny: '#FFF0B8' };
+
+// Colours the floor-plan blocks take turns using (the logo's pink, teal and yellow)
+const PLAN_COLORS = ['#F26B83', '#35B8AB', '#F5C32C'];
 
 // Shown when an object has no story written yet.
 const TODO = 'Placeholder. Add what visitors should know about this object.';
@@ -53,6 +66,7 @@ const ROOMS = [
     title: 'Porch',
     exhibit: false,
     wall: 'cream',
+    plan: [1, 1, 1, 1],
     description: 'The front of the house, where the tour begins.',
     objects: [
       { draw: 'window', x: 40 },
@@ -65,6 +79,7 @@ const ROOMS = [
     title: 'Living Room',
     exhibit: true,
     wall: 'mint',
+    plan: [2, 1, 2, 2],
     description: 'Placeholder. Describe the living room.',
     objects: [
       { draw: 'window', x: 100 },
@@ -81,6 +96,7 @@ const ROOMS = [
     title: 'Dining Area',
     exhibit: false,
     wall: 'blush',
+    plan: [4, 1, 1, 1],
     description: 'Placeholder. Describe the dining area.',
     objects: [
       { draw: 'window', x: 40 },
@@ -94,6 +110,7 @@ const ROOMS = [
     title: 'Kitchen',
     exhibit: true,
     wall: 'cream',
+    plan: [4, 2, 1, 1],
     description: 'Placeholder. Describe the kitchen and its postwar appliances.',
     objects: [
       { draw: 'window', x: 250 },
@@ -106,6 +123,7 @@ const ROOMS = [
     title: 'Entertainment Room',
     exhibit: true,
     wall: 'mint',
+    plan: [1, 2, 1, 2],
     description: 'Placeholder. Describe the entertainment room.',
     objects: [
       { draw: 'tv', x: 40, name: 'Vintage television', story: TODO },
@@ -118,6 +136,7 @@ const ROOMS = [
     title: 'Bedroom',
     exhibit: true,
     wall: 'cream',
+    plan: [2, 3, 1, 1],
     description: 'Placeholder. Describe the bedroom.',
     objects: [
       { draw: 'window', x: 30 },
@@ -131,6 +150,7 @@ const ROOMS = [
     title: 'Bathroom',
     exhibit: false,
     wall: 'blush',
+    plan: [3, 3, 1, 1],
     description: 'Placeholder. Describe the bathroom.',
     objects: [
       { draw: 'tub', x: 40, name: 'Bathtub', story: TODO },
@@ -143,6 +163,7 @@ const ROOMS = [
     title: 'Garage',
     exhibit: true,
     wall: 'blush',
+    plan: [4, 3, 1, 1],
     description: 'Placeholder. Describe the garage.',
     objects: [
       { draw: 'car', x: 60, name: 'Red Ford car', story: TODO },
@@ -156,7 +177,8 @@ const ROOMS = [
    This part gets the list above ready for the pages and the tour.
    ============================================================ */
 const room$ = (id) => ROOMS.find((r) => r.id === id);
-ROOMS.forEach((r) => {
+ROOMS.forEach((r, i) => {
+  r.color = r.color || PLAN_COLORS[i % PLAN_COLORS.length];   // floor-plan block colour
   r.wall = WALLS[r.wall] || r.wall;                 // colour name -> hex code
   r.exhibit = r.exhibit !== false;                  // shown on the Exhibit page unless set to false
   r.items = r.objects.map((o) => [o.draw, o.x, o.name, o.name ? o.story || TODO : undefined]);
