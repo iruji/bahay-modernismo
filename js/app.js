@@ -1,14 +1,20 @@
 /* ============================================================
    How the site works (read top to bottom):
-   1. build the pages from content.js
+   1. build the pages from content.js (text) and rooms.js (rooms)
    2. show one page at a time when the #address changes
    3. run the tour (rooms you can look around in 3D)
    ============================================================ */
 const $ = (s) => document.querySelector(s);
-const PAGES = ['home', 'about', 'exhibit', 'galleries', 'contact', 'tour'];
-const MAIN = ROOMS.filter((r) => r.main);
+const PAGES = ['home', 'about', 'exhibit', 'contact', 'tour'];
+const EXHIBIT = ROOMS.filter((r) => r.exhibit); // rooms shown on the Exhibit page and the Home cards (set in rooms.js)
 
 /* ---------- 1. Build the pages ---------- */
+// Every room, as cards that open the tour (shown at the bottom of the Exhibit page)
+const allRooms = () => `<h2>Every room in the tour</h2>
+    <p class="block">Tap a room to step inside the virtual tour.</p>
+    <div class="cards">${ROOMS.map((r, i) => `<a class="room-card" href="#tour/${r.id}" style="--c:${r.wall}">${pic(r)}
+      <div><h3>${i + 1}. ${r.title}</h3><p>${r.description}</p></div></a>`).join('')}</div>`;
+
 // A room picture: the drawing from furniture.js, with the photo laid over it when the photo exists.
 const pic = (r, src) => { const p = src || r.img;
   return `<div class="pic">${roomSVG(r)}${p ? `<img src="${p}" alt="" onerror="this.remove()">` : ''}</div>`; };
@@ -43,13 +49,13 @@ function buildPages() {
   $('#home').innerHTML = `
     <div class="hero"><img class="hero-img" src="images/hero.jpg" alt="Artist’s rendering of Bahay Modernismo from the street: a single-storey house with a dark roof, a white perforated screen with the museum logo, and a yellow front door." onerror="this.parentNode.classList.add('noimg');this.remove()"><div class="hero-txt"><p class="script">Welcome to</p><h1>${SITE.name}</h1>
       <p class="lead">${SITE.tagline}</p>
-      <p class="acts"><a class="btn red" href="#tour">Start virtual tour</a><a class="btn" href="#contact">Plan your visit</a></p></div></div>
+      <p class="acts"><a class="btn red" href="#tour">Start virtual tour</a><a class="btn" href="#about">About</a></p></div></div>
     <div class="rings"></div>
     <div class="wrap"><p class="script">Tungkol sa Museo</p><h2 class="first">About the museum</h2>
       <p class="block">${SITE.intro}</p><p><a href="#about">Read the full story</a></p>
       <h2>Explore the house</h2>
-      <div class="cards">${HOUSE.map((r) => `<a class="room-card" href="#exhibit/${r.id}" style="--c:${r.wall}">${pic(r, `images/${r.id}-1.jpg`)}
-        <div><h3>${r.title}</h3><p>${r.blurb}</p></div></a>`).join('')}</div></div>
+      <div class="cards">${EXHIBIT.map((r) => `<a class="room-card" href="#exhibit/${r.id}" style="--c:${r.wall}">${pic(r, `images/${r.id}-1.jpg`)}
+        <div><h3>${r.title}</h3><p>${r.description}</p></div></a>`).join('')}</div></div>
     <div class="wrap"><div class="ticket"><div><h3>Hours</h3><p>${SITE.hours}</p></div><div><h3>Admission</h3><p>${SITE.admission}</p></div>
       <div><h3>Find us</h3><p>${SITE.address}</p></div></div></div>`;
 
@@ -58,19 +64,13 @@ function buildPages() {
     <p><a class="btn red" href="#tour">Start virtual tour</a></p></div>`;
 
   $('#exhibit').innerHTML = `<div class="wrap"><p class="script">The house, room by room</p><h1>Exhibit</h1>
-    <p class="block">The main rooms of the house, as a Filipino family lived in them in the 1950s. Start the virtual tour to walk through the galleries.</p>
-    ${HOUSE.map((r, i) => `<article class="ex${i % 2 ? ' flip' : ''}" id="ex-${r.id}"><div class="ex-pic">${pic(r, `images/${r.id}-1.jpg`)}</div>
-      <div class="ex-txt"><p class="eyebrow">Room ${i + 1} of ${HOUSE.length}</p><h2>${r.title}</h2><p>${r.blurb}</p>
+    <p class="block">The main rooms of the house, as a Filipino family lived in them in the 1950s. Start the virtual tour to walk through every room.</p>
+    ${EXHIBIT.map((r, i) => `<article class="ex${i % 2 ? ' flip' : ''}" id="ex-${r.id}"><div class="ex-pic">${pic(r, `images/${r.id}-1.jpg`)}</div>
+      <div class="ex-txt"><p class="eyebrow">Room ${i + 1} of ${EXHIBIT.length}</p><h2>${r.title}</h2><p>${r.description}</p>
         <h3 style="margin-top:14px">In this room</h3>
         <ul class="objs">${r.items.filter((o) => o[2]).slice(0, 3).map((o) => `<li><b>${o[2]}</b>${o[3]}</li>`).join('')}</ul></div></article>`).join('')}
+    ${allRooms()}
     <p><a class="btn red" href="#tour">Start virtual tour</a></p></div>`;
-
-  $('#galleries').innerHTML = `<div class="wrap"><h1>Galleries</h1>
-    <p class="block">Three floors, eight galleries. Pick a room on the plan to step inside, or follow the numbers for the recommended walkthrough.</p>
-    ${FLOORS.map((f) => `<h2>${f.level}: ${f.name}</h2><div class="plan">${f.galleries.map((g) => `<a class="cell" href="#tour/${g.id}"
-      style="grid-column:${g.grid[0]} / span ${g.grid[2]};grid-row:${g.grid[1]} / span ${g.grid[3]};background:${g.color}"><span>${g.number}</span><b>${g.title}</b></a>`).join('')}</div>
-      <div class="cards">${f.galleries.map((g) => `<a class="room-card" href="#tour/${g.id}" style="--c:${g.color}">${pic(g)}
-      <div><h3>${g.number}: ${g.title}</h3><p><em>${g.theme}</em></p><p>${g.blurb}</p></div></a>`).join('')}</div>`).join('')}</div>`;
 
   $('#contact').innerHTML = `<div class="wrap"><h1>Visit</h1><div class="contact"><div>
     <h3>Location</h3><p>${SITE.address}</p>
@@ -101,7 +101,8 @@ let cur = 'home';
 
 // The address is the source of truth: #about, #tour, #tour/kitchen ...
 function route() {
-  const [name, arg] = location.hash.slice(1).split('/');
+  const [first, arg] = location.hash.slice(1).split('/');
+  const name = first === 'galleries' ? 'exhibit' : first; // old #galleries links now open the Exhibit page
   const prev = cur;
   cur = PAGES.includes(name) ? name : 'home';
   PAGES.forEach((id) => { $('#' + id).hidden = id !== cur; });
@@ -170,9 +171,9 @@ function showRoom(n) {
   document.querySelectorAll('#chips button').forEach((b, i) => b.classList.toggle('on', i === room));
   const chips = $('#chips'), on = $('#chips .on'); // centre the active chip without scrolling the page
   chips.scrollLeft = on.offsetLeft - (chips.clientWidth - on.clientWidth) / 2;
-  $('#t-count').textContent = `${ROOMS[room].floorLevel} · ${ROOMS[room].number}`;
+  $('#t-count').textContent = `Room ${room + 1} of ${ROOMS.length}`;
   $('#t-title').textContent = ROOMS[room].title;
-  $('#t-blurb').textContent = `${ROOMS[room].theme}. ${ROOMS[room].blurb}`;
+  $('#t-blurb').textContent = ROOMS[room].description;
   $('#tag').hidden = true;
 }
 
@@ -218,9 +219,21 @@ function setupLook() {
 }
 
 /* ---------- Wiring ---------- */
+// Friendly warnings in the browser console (press F12) if a room in rooms.js is set up wrong
+function checkRooms() {
+  const seen = new Set();
+  ROOMS.forEach((r) => {
+    if (!r.id || /[^a-z0-9-]/.test(r.id)) console.warn(`Room "${r.title}": the id should only use lowercase letters, numbers or -`);
+    if (seen.has(r.id)) console.warn(`Two rooms share the id "${r.id}". Every id must be different.`);
+    seen.add(r.id);
+    r.objects.forEach((o) => { if (!FURN[o.draw]) console.warn(`Room "${r.title}": there is no drawing called "${o.draw}". See the list in rooms.js.`); });
+  });
+}
+
 function start() {
+  checkRooms();
   buildPages();
-  HOUSE.forEach(addThumbs);
+  EXHIBIT.forEach(addThumbs);
   $('#exhibit').addEventListener('click', (e) => { // small photo buttons swap the big photo
     const b = e.target.closest('.thumbs button'); if (!b) return;
     const box = b.closest('.ex-pic'); box.querySelector('.pic img').src = b.dataset.src;

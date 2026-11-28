@@ -46,7 +46,7 @@ function roomSVG(room, bare) {
       `<line x1="0" y1="200" x2="400" y2="200" stroke="${K}" stroke-width="3"/>`;
   room.items.forEach(([type, x, name], i) => {
     const click = name ? ` class="item" tabindex="0" role="button" aria-label="${name}"` : '';
-    s += `<g data-i="${i}"${click}>${FURN[type](x)}</g>`;
+    s += `<g data-i="${i}"${click}>${(FURN[type] || (() => ''))(x)}</g>`; // an unknown drawing name is skipped, not a crash
   });
   return s + '</svg>';
 }
