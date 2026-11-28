@@ -16,7 +16,7 @@
    ============================================================ */
 const SITE = {
   name: 'Bahay Modernismo',
-  tagline: 'What can a house tell us about a nation rebuilding after war?',
+  tagline: 'Step into the past with Bahay Modernismo, where every room has a story to tell about post-war Filipino life, from changing home deisngs to the culture that shaped a nation.',
   intro: 'A heritage house museum inside Quezon Memorial Circle that recreates a 1950s mid-century Filipino home, inspired by the Aquino family residence at 25 Times Street.',
   address: 'Quezon Memorial Circle, Elliptical Road, Barangay Central, Quezon City, Philippines',
   email: 'qmc@quezoncity.gov.ph',
@@ -37,7 +37,6 @@ const SITE = {
 
 SITE.guidelines = [
   'Walk-in visitors are welcome; reservations are recommended for groups of 10 or more.',
-  'Large bags, umbrellas, and food are deposited at the baggage counter.',
   'Photography without flash is allowed unless a gallery is marked otherwise.',
   'Please keep a safe distance from artworks and do not touch the displays.',
   'Follow the numbered gallery sequence for the recommended walkthrough.',
