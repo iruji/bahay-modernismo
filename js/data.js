@@ -92,6 +92,7 @@ const ROOMS = [
       { draw: 'table', x: 190, name: 'Entry table', story: TODO },
       { draw: 'lamp', x: 285, name: 'Lamp', story: TODO },
       { draw: 'door', wall: 'back', x: 175, name: 'Yellow front door', story: TODO },
+      { img: 'images/deco/entrance-13-9mb-mx1mkpxb.jpg', x: 198, y: 33, w: 54, h: 100.6, name: 'entrance infographic', story: TODO },
     ],
   },
   {
@@ -182,6 +183,10 @@ const ROOMS = [
     color: '#F26B83',
     description: 'teens',
     objects: [
+      { draw: 'bed', x: 224, dy: 105 },
+      { draw: 'bed', wall: 'back', x: 4, dy: 1 },
+      { draw: 'lamp', wall: 'back', x: 4 },
+      { draw: 'shelf', wall: 'back', x: 166, dy: -3 },
     ],
   },
   {
