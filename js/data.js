@@ -113,6 +113,7 @@ const ROOMS = [
       { draw: 'tv', x: 240, name: 'Vintage television', story: TODO },
       { draw: 'panel', x: 318, name: 'Abstract folding screen', story: TODO },
       { draw: 'lamp', x: 146, name: 'Arc floor lamp', story: TODO },
+      { img: 'images/deco/living-room-881kb-mx1mwee4.jpg', wall: 'back', x: 11, y: 49, w: 65, h: 33.4 },
     ],
   },
   {
@@ -199,6 +200,7 @@ const ROOMS = [
     color: '#35B8AB',
     description: 'Describe the room.',
     objects: [
+      { draw: 'bed', wall: 'back', x: 20 },
     ],
   },
   {
