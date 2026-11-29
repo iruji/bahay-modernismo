@@ -33,8 +33,6 @@ const SITE = {
 
 SITE.guidelines = [
   'Walk-in visitors are welcome; reservations are recommended for groups of 10 or more.',
-  'Large bags, umbrellas, and food are deposited at the baggage counter.',
-  'Photography without flash is allowed unless a gallery is marked otherwise.',
-  'Please keep a safe distance from artworks and do not touch the displays.',
-  'Follow the numbered gallery sequence for the recommended walkthrough.',
+  'Photography with flash is allowed unless a gallery is marked otherwise.',
+  'Please keep a safe distance from artworks and do not touch the displays if marked.',
 ];
