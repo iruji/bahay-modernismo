@@ -132,7 +132,8 @@ const ROOMS = [
       { draw: 'sofa', x: 148, dy: 1, name: 'Red leather armchair', story: TODO },
       { draw: 'lamp', x: 251, name: 'Lamp', story: TODO },
       { draw: 'cabinet', x: 280, name: 'Stereo console', story: TODO },
-      { img: 'images/deco/entertainment-room-1-94mb-mx1newzp.jpg', x: 7, y: -14, w: 144, h: 57.4 },
+      { img: 'images/deco/entertainment-1-mx1umw6u.jpg', x: 32, y: 20, w: 60, h: 90 },
+      { img: 'images/deco/entertainment-room-1-94mb-mx1un557.jpg', x: 130, y: 26, w: 145, h: 57.8, name: 'coca cola infographic', story: TODO },
     ],
   },
   {
