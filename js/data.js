@@ -89,10 +89,10 @@ const ROOMS = [
     objects: [
       { draw: 'window', x: 100 },
       { draw: 'plant', x: 20 },
-      { draw: 'table', x: 190, name: 'Entry table', story: TODO },
-      { draw: 'lamp', x: 285, name: 'Lamp', story: TODO },
+      { draw: 'table', x: 90, dy: 1, name: 'Entry table', story: TODO },
+      { draw: 'lamp', x: 188, dy: -3, name: 'Lamp', story: TODO },
       { draw: 'door', wall: 'back', x: 175, name: 'Yellow front door', story: TODO },
-      { img: 'images/deco/entrance-13-9mb-mx1mkpxb.jpg', x: 198, y: 33, w: 54, h: 100.6, name: 'entrance infographic', story: TODO },
+      { img: 'images/deco/entrance-13-9mb-mx1mkpxb.jpg', x: 241, y: -28, w: 120, h: 223.5, name: 'entrance infographic', story: TODO },
     ],
   },
   {
