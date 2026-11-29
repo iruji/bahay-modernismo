@@ -204,7 +204,8 @@ function walk(to) { // a door was tapped: 'exit' leaves the tour
 
 function showTag(g) {
   const o = ROOMS[room].items[g.dataset.i];
-  if (o.panel) return openPanel(o.panel, o.name); // a wall panel opens full size so it can be read
+  if (o.panel) return openPanel(o.panel, o.name);          // a wall panel opens full size so it can be read
+  if (o.img) return openPanel(o.img, o.name, o.story);      // so does a picture of your own (it needs a name to be tappable)
   $('#tag').innerHTML = `<button class="x" aria-label="Close">×</button><h3>${o.name}</h3><p>${o.story || TODO}</p>`;
   $('#tag').hidden = false;
 }
@@ -227,10 +228,12 @@ function setupLook() {
 }
 
 /* ---------- Reading a wall panel (a full-screen viewer) ---------- */
-function openPanel(src, title) {
+function openPanel(src, title, caption) {
   $('#lb-title').textContent = title;
   $('#lb-img').src = src;
-  $('#lb-img').alt = `${title}, museum wall panel`;
+  $('#lb-img').alt = title;
+  $('#lb-cap').textContent = caption && caption !== TODO ? caption : '';   // the story is shown under the picture
+  $('#lb-cap').hidden = !$('#lb-cap').textContent;
   $('#lb').classList.remove('zoom');
   $('#lb').hidden = false;
   document.body.style.overflow = 'hidden'; // keep the page behind from scrolling
@@ -258,6 +261,7 @@ function start() {
   document.body.insertAdjacentHTML('beforeend', `<div class="lb" id="lb" hidden role="dialog" aria-label="Wall panel">
     <div class="lb-bar"><span id="lb-title"></span><button id="lb-x" aria-label="Close">×</button></div>
     <div class="lb-body"><img id="lb-img" alt=""></div>
+    <p class="lb-cap" id="lb-cap" hidden></p>
     <p class="lb-hint">Tap the panel to zoom in or out. Scroll to read.</p></div>`);
   $('#lb-x').onclick = closePanel;
   $('#lb-img').onclick = () => $('#lb').classList.toggle('zoom');

@@ -73,7 +73,7 @@ dialog details { margin: 10px 0; font-size: .85rem; } dialog summary { cursor: p
     <div id="stage"></div>
     <p class="hint">Drag things to move them. Pink dashed boxes are doorways: anything behind one is hidden in the tour. Delete key removes the selected item.</p>
     <h2>Add to this wall</h2>
-    <p class="hint">Drag onto the wall, or click to add. “Add picture” takes any photo or PNG (transparent PNGs look best as decorations).</p>
+    <p class="hint">Drag onto the wall, or click to add. “Add picture” takes any photo or PNG (transparent PNGs look best as decorations). Give a picture a name and visitors can tap it to open it full size.</p>
     <div id="pal"></div>
   </div>
   <div class="col" id="right"><div id="inspector"></div></div>
@@ -204,6 +204,7 @@ function renderInspector() {
   if (!o) { el.innerHTML = `<h2>Selected item</h2><p class="hint">Click something on the wall to name it, tell its story, resize it or move it to another wall.</p>
     <p class="hint"><b>Named</b> items become tappable in the tour and are listed on the Exhibit page. Items with no name are just decoration.</p>`; return; }
   el.innerHTML = `<h2>${o.img ? 'Picture' : o.panel ? 'Wall panel' : esc(o.draw || 'Item')}</h2>
+    ${o.img && !o.name ? '<p class="hint"><b>Not tappable yet.</b> Type a name below so visitors can open this picture full size. Leave it empty for a decoration.</p>' : ''}
     <label>Name (makes it tappable)</label><input type="text" id="i-name" value="${esc(o.name || '')}" placeholder="Leave empty for decoration">
     <label>Story / label text</label><textarea id="i-story" ${o.name ? '' : 'disabled'}>${esc(o.name ? (o.story === TODO ? '' : o.story) : '')}</textarea>
     <label>Wall</label><select id="i-wall">${SIDES.map((w) => `<option value="${w}"${(o.wall || 'front') === w ? ' selected' : ''}>${w}</option>`).join('')}</select>
@@ -212,11 +213,18 @@ function renderInspector() {
 }
 
 /* ---------- adding things ---------- */
+// A suggested name from the file name: "entertainment-room-1-mx1newzp.jpg" -> "Entertainment room 1"
+const niceName = (path) => { const t = path.split('/').pop().replace(/\.[^.]+$/, '').replace(/-[a-z0-9]{6,9}$/, '').replace(/[-_]+/g, ' ').replace(/\b\d+\s?(mb|kb)\b/gi, '').replace(/\s+/g, ' ').trim(); return t ? t[0].toUpperCase() + t.slice(1) : ''; };
 function addItem(kind, val, x, y) {
   const r = W[cur]; let o;
   if (kind === 'draw') { o = { draw: val, x: Math.max(0, Math.round(x ?? 20)) }; }
   else { const m = PICMETA[val] || { w: 60, h: 60 }, ratio = m.h / m.w; let w = 60; if (w * ratio > 100) w = Math.round(100 / ratio);
     o = { img: val, x: Math.round(x ?? 20), y: Math.round(y ?? 80), w, h: Math.round(w * ratio * 10) / 10 }; }
+  if (o.img) { // ask what the picture is called: a name makes it tappable in the tour
+    const isPhoto = !/\.(png|webp|gif|svg)$/i.test(o.img);
+    const nm = prompt('What is this picture called?\n\nVisitors see this name when they tap the picture to open it full size.\nLeave it empty (or press Cancel) for a plain decoration that cannot be tapped.', isPhoto ? niceName(o.img) : '');
+    if (nm && nm.trim()) { o.name = nm.trim(); o.story = TODO; }
+  }
   if (wall !== 'front') o.wall = wall;
   r.items.push(o); sel = r.items.length - 1;
   renderTabs(); renderCanvas(); renderInspector(); save();
@@ -226,11 +234,11 @@ const loadImg = (src) => new Promise((ok, no) => { const im = new Image(); im.on
 async function addPics(files) {
   for (const f of files) {
     try {
-      const im = await loadImg(URL.createObjectURL(f)), k = Math.min(1, 600 / im.naturalWidth);
+      const im = await loadImg(URL.createObjectURL(f)), png0 = /png|webp|gif|svg/.test(f.type), k = Math.min(1, (png0 ? 800 : 1200) / im.naturalWidth); // photos keep 1200 px so they stay readable when opened full size
       const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
       c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
       const png = /png|webp|gif|svg/.test(f.type), path = `images/deco/${slug(f.name.replace(/\.[^.]+$/, ''))}-${Date.now().toString(36)}.${png ? 'png' : 'jpg'}`;
-      PICS[path] = c.toDataURL(png ? 'image/png' : 'image/jpeg', .85); PICMETA[path] = { w: c.width, h: c.height };
+      PICS[path] = c.toDataURL(png ? 'image/png' : 'image/jpeg', .82); PICMETA[path] = { w: c.width, h: c.height };
     } catch (e) { alert(`Could not read ${f.name}.`); }
   }
   renderPalette(); save();
@@ -428,6 +436,8 @@ async function publish() {
   const token = $('#pub-token').value.trim(), branch = $('#pub-branch').value.trim() || 'main';
   const say = (t, cls = '') => { $('#pub-msg').textContent = t; $('#pub-msg').className = cls; };
   if (!token) return say('Paste the access token first.', 'bad');
+  const unnamed = W.flatMap((r) => r.items.filter((o) => o.img && !o.name && !/\.(png|webp|gif|svg)$/i.test(o.img)).map(() => r.title));
+  if (unnamed.length && !confirm(`${unnamed.length} photo(s) have no name, so visitors cannot tap them (rooms: ${[...new Set(unnamed)].join(', ')}).\n\nPress OK to publish anyway, or Cancel to go back and name them.`)) return;
   $('#pub-go').disabled = true; say('Publishing… please wait.');
   try {
     saveNow();
