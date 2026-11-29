@@ -230,7 +230,15 @@ function setupLook() {
 /* ---------- Reading a wall panel (a full-screen viewer) ---------- */
 function openPanel(src, title, caption) {
   $('#lb-title').textContent = title;
-  $('#lb-img').src = src;
+  const im = $('#lb-img');   // remember the picture's real width so the viewer never stretches it (stretching is what makes it blurry)
+  $('#lb').style.removeProperty('--nat');
+  im.onload = () => {
+    $('#lb').style.setProperty('--nat', im.naturalWidth + 'px');
+    const more = im.naturalWidth > im.getBoundingClientRect().width + 20;       // is there more detail to zoom into?
+    $('#lb').classList.toggle('nozoom', !more);
+    $('#lb-hint').textContent = more ? 'Tap the panel to zoom in or out. Scroll to read.' : 'This picture is shown at its full size.';
+  };
+  im.src = src; if (im.complete && im.naturalWidth) im.onload();
   $('#lb-img').alt = title;
   $('#lb-cap').textContent = caption && caption !== TODO ? caption : '';   // the story is shown under the picture
   $('#lb-cap').hidden = !$('#lb-cap').textContent;
@@ -262,9 +270,9 @@ function start() {
     <div class="lb-bar"><span id="lb-title"></span><button id="lb-x" aria-label="Close">×</button></div>
     <div class="lb-body"><img id="lb-img" alt=""></div>
     <p class="lb-cap" id="lb-cap" hidden></p>
-    <p class="lb-hint">Tap the panel to zoom in or out. Scroll to read.</p></div>`);
+    <p class="lb-hint" id="lb-hint">Tap the panel to zoom in or out. Scroll to read.</p></div>`);
   $('#lb-x').onclick = closePanel;
-  $('#lb-img').onclick = () => $('#lb').classList.toggle('zoom');
+  $('#lb-img').onclick = () => { if (!$('#lb').classList.contains('nozoom') || $('#lb').classList.contains('zoom')) $('#lb').classList.toggle('zoom'); };
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#lb').hidden) closePanel(); });
   ROOMS.forEach(addThumbs);
   $('#exhibit').addEventListener('click', (e) => { // small photo buttons swap the big photo

@@ -128,7 +128,7 @@ let tm;
 function saveNow() {
   clearTimeout(tm);
   try { localStorage.setItem('bm-draft', JSON.stringify({ rooms: W, conn: CONN, exits: EX, pics: PICS, t: Date.now() })); $('#saved').textContent = 'Draft saved in this browser'; }
-  catch (e) { $('#saved').textContent = 'Could not keep a draft (too many pictures?). Download your update soon.'; }
+  catch (e) { $('#saved').textContent = 'Could not keep a draft in this browser (the pictures are large). Publish or download your update soon so nothing is lost.'; }
 }
 const save = () => { clearTimeout(tm); tm = setTimeout(saveNow, 300); };
 
@@ -234,11 +234,11 @@ const loadImg = (src) => new Promise((ok, no) => { const im = new Image(); im.on
 async function addPics(files) {
   for (const f of files) {
     try {
-      const im = await loadImg(URL.createObjectURL(f)), png0 = /png|webp|gif|svg/.test(f.type), k = Math.min(1, (png0 ? 800 : 1200) / im.naturalWidth); // photos keep 1200 px so they stay readable when opened full size
+      const im = await loadImg(URL.createObjectURL(f)), png0 = /png|webp|gif|svg/.test(f.type), k = Math.min(1, (png0 ? 1000 : 1800) / im.naturalWidth); // photos keep 1800 px so they stay sharp when opened full size
       const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
       c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
       const png = /png|webp|gif|svg/.test(f.type), path = `images/deco/${slug(f.name.replace(/\.[^.]+$/, ''))}-${Date.now().toString(36)}.${png ? 'png' : 'jpg'}`;
-      PICS[path] = c.toDataURL(png ? 'image/png' : 'image/jpeg', .82); PICMETA[path] = { w: c.width, h: c.height };
+      PICS[path] = c.toDataURL(png ? 'image/png' : 'image/jpeg', .86); PICMETA[path] = { w: c.width, h: c.height };
     } catch (e) { alert(`Could not read ${f.name}.`); }
   }
   renderPalette(); save();

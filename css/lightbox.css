@@ -5,8 +5,8 @@
 .lb-bar span { font: 1.15rem/1.2 'Abril Fatface', Georgia, serif; }
 .lb-bar button { flex: none; min-width: 46px; min-height: 46px; font-size: 1.7rem; line-height: 1; cursor: pointer; background: var(--white); color: var(--ink); border: 3px solid var(--white); }
 .lb-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; }
-.lb-body img { display: block; width: 100%; max-width: 1100px; margin: 0 auto; cursor: zoom-in; }
-.lb.zoom .lb-body img { width: max(230%, 1500px); max-width: none; margin: 0; cursor: zoom-out; }  /* big enough to read the small text */
+.lb-body img { display: block; width: 100%; max-width: min(1100px, var(--nat, 1100px)); margin: 0 auto; cursor: zoom-in; }   /* never larger than the real picture */
+.lb.zoom .lb-body img { width: min(max(230%, 1500px), var(--nat, 1500px)); max-width: none; margin: 0 auto; cursor: zoom-out; }  /* big enough to read the small text */
 .lb-cap { margin: 0; padding: 10px 16px; font-size: .95rem; border-top: 2px solid var(--mustard); }
 .lb-hint { margin: 0; padding: 8px 12px; text-align: center; font-size: .8rem; border-top: 2px solid var(--mustard); }
 
@@ -14,3 +14,4 @@
 .hud-r { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .exit { pointer-events: auto; background: var(--red); color: var(--white); border: 3px solid var(--ink); padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; font: 600 .95rem Lora, Georgia, serif; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); }
 .exit:hover, .exit:focus-visible { background: var(--mustard); color: var(--ink); }
+.lb.nozoom .lb-body img { cursor: default; }  /* a picture already at its full size has nothing to zoom */
