@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Museum editor</title>
+<style>
+:root { --ink: #1B3A38; --paper: #FFF4E4; --pink: #F26B83; --mus: #F5C32C; --teal: #35B8AB; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font: 15px/1.4 Georgia, serif; color: var(--ink); background: var(--paper); display: flex; flex-direction: column; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 2px solid var(--ink); background: #fff; padding: 5px 10px; }
+button:hover { background: var(--mus); }
+button.go { background: var(--pink); color: #fff; font-weight: 700; } button.go:hover { background: #d9566e; }
+header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 14px; background: var(--ink); color: #fff; border-bottom: 4px solid var(--mus); }
+header h1 { font: 1.25rem 'Abril Fatface', Georgia, serif; margin: 0; flex: 1; }
+header button { border-color: #fff; } header #saved { font-size: .8rem; opacity: .8; }
+main { flex: 1; display: grid; grid-template-columns: 270px minmax(0, 1fr) 290px; min-height: 0; }
+.col { overflow: auto; padding: 12px; }
+#left { background: #fff; border-right: 3px solid var(--ink); }
+#right { background: #fff; border-left: 3px solid var(--ink); }
+h2 { font: 1.05rem 'Abril Fatface', Georgia, serif; margin: 14px 0 6px; color: var(--pink); } h2:first-child { margin-top: 0; }
+label { display: block; font-size: .8rem; font-weight: 700; margin: 8px 0 2px; }
+input[type=text], input[type=password], select, textarea { width: 100%; border: 2px solid var(--ink); padding: 5px 7px; background: #fff; }
+textarea { min-height: 70px; resize: vertical; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+#rooms { display: flex; flex-direction: column; gap: 4px; max-height: 34vh; overflow: auto; }
+#rooms button { text-align: left; } #rooms button.on { background: var(--ink); color: #fff; }
+#rooms small { display: block; opacity: .7; font-size: .72rem; }
+.sw { width: 34px; height: 28px; padding: 0; } .sw.on { outline: 3px solid var(--pink); outline-offset: 1px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 8px; } .tabs button.on { background: var(--ink); color: #fff; }
+#cv { display: block; width: 100%; height: auto; touch-action: none; border: 3px solid var(--ink); background: #ddd; user-select: none; }
+.it { cursor: move; } .it:hover { opacity: .85; }
+.dz { fill: rgba(232, 87, 111, .22); stroke: #E8576F; stroke-width: 1.5; stroke-dasharray: 5 3; pointer-events: none; }
+.dz-t { font: 700 9px Georgia, serif; fill: #A12C43; pointer-events: none; }
+.hint { font-size: .8rem; opacity: .75; margin: 6px 0; }
+#pal { display: flex; flex-wrap: wrap; gap: 6px; }
+.pal { width: 84px; padding: 3px; text-align: center; font-size: .7rem; }
+.pal svg, .pal img { display: block; width: 100%; height: 56px; object-fit: contain; background: var(--paper); }
+.pal.up { border-style: dashed; height: auto; }
+.sel-box { fill: none; stroke: #F26B83; stroke-width: 1.5; stroke-dasharray: 4 2; pointer-events: none; }
+.handle { fill: #F26B83; stroke: #fff; stroke-width: 1.5; cursor: nwse-resize; }
+dialog { width: min(440px, 94vw); border: 3px solid var(--ink); padding: 18px; background: #fff; color: var(--ink); }
+dialog::backdrop { background: rgba(27, 58, 56, .6); }
+dialog h2 { margin-top: 0; } dialog p { margin: 6px 0; }
+dialog label.chk { display: flex; gap: 8px; align-items: center; font-weight: 400; font-size: .85rem; margin: 10px 0; }
+dialog details { margin: 10px 0; font-size: .85rem; } dialog summary { cursor: pointer; }
+#pub-msg { min-height: 1.4em; } #pub-msg.bad { color: #B3261E; font-weight: 700; } #pub-msg.ok { color: #1B6B3A; font-weight: 700; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } .col { max-height: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bahay Modernismo · Editor</h1>
+  <span id="saved"></span>
+  <button id="preview">Preview in 3D</button>
+  <button id="startover">Start over</button>
+  <button id="publish" class="go">Publish to website</button>
+  <button id="download">Download update</button>
+</header>
+<main>
+  <div class="col" id="left">
+    <h2>Rooms</h2>
+    <div id="rooms"></div>
+    <div class="row"><button id="new">+ New room</button><button id="up" title="Move up in the tour">↑</button><button id="dn" title="Move down in the tour">↓</button><button id="del">Delete</button></div>
+    <h2>This room</h2>
+    <div id="settings"></div>
+  </div>
+  <div class="col" id="mid">
+    <div class="tabs" id="tabs"></div>
+    <div id="stage"></div>
+    <p class="hint">Drag things to move them. Pink dashed boxes are doorways: anything behind one is hidden in the tour. Delete key removes the selected item.</p>
+    <h2>Add to this wall</h2>
+    <p class="hint">Drag onto the wall, or click to add. “Add picture” takes any photo or PNG (transparent PNGs look best as decorations).</p>
+    <div id="pal"></div>
+  </div>
+  <div class="col" id="right"><div id="inspector"></div></div>
+</main>
+<dialog id="pub">
+  <h2>Publish to the website</h2>
+  <p>This sends everything you see here to the live website, which updates by itself in about a minute or two.</p>
+  <label for="pub-token">Access token</label>
+  <input type="password" id="pub-token" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+  <label class="chk"><input type="checkbox" id="pub-remember"> Remember the token on this device (only on your own computer)</label>
+  <details><summary>Advanced</summary>
+    <label for="pub-repo">Repository (owner/name)</label><input type="text" id="pub-repo" autocomplete="off">
+    <label for="pub-branch">Branch</label><input type="text" id="pub-branch" autocomplete="off">
+  </details>
+  <p id="pub-msg" role="status"></p>
+  <div class="row"><button id="pub-go" class="go">Publish now</button><button id="pub-x">Close</button></div>
+</dialog>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/furniture.js"></script>
+<script>
+/* The start and end of js/data.js, kept here so a download is a complete file. */
+const HEAD = "/* ============================================================\n   ROOMS: the ONE list behind the Home cards, the Exhibit page and the 3D tour.\n   ✏️ EDIT ROOMS HERE, OR VISUALLY IN admin.html (which rewrites this file).\n\n   ── ADD A ROOM ─────────────────────────────────────────────\n   1. Copy a whole block, from its \"{\" to its \"},\".\n   2. Paste it into the list. The tour walks the rooms in the order listed.\n   3. Change the id (different for every room), title, description and objects.\n   4. Save. The room now appears everywhere by itself, and a door to it is\n      added automatically from the room above it in the list.\n      (Want the door on a particular wall? Add a line in DOORS at the bottom.)\n\n   ── DELETE A ROOM ──────────────────────────────────────────\n   Delete the whole block. If a door in DOORS mentions it, delete that line too.\n\n   ── MOVE A ROOM ────────────────────────────────────────────\n   Cut its block and paste it somewhere else in the list.\n\n   ── WHERE A ROOM SHOWS ─────────────────────────────────────\n   home: true     a card on the Home page (\"Explore the house\")\n   exhibit: true  a section on the Exhibit page\n   Every room is in the 3D tour and on the floor plan.\n\n   ── PHOTOS ─────────────────────────────────────────────────\n   Put photos in the images folder, named after the room's id:\n   living-1.jpg, living-2.jpg ... (lowercase .jpg, start at 1, no gaps, up to 6).\n   No photo = the drawing shows.\n\n   ── FLOOR PLAN ─────────────────────────────────────────────\n   plan: [column, row, columns wide, rows tall] on a grid of 4 columns × 3 rows.\n   Example: plan: [2, 1, 2, 1] = starts in column 2, row 1, 2 wide and 1 tall.\n   Rooms on the same floor must not overlap (the browser console, F12, warns).\n   floor: which floor it is on (an id from FLOORS). Left out = same floor as the room above.\n   color: the plan block's colour. Left out = pink, teal and yellow take turns.\n\n   ── OBJECTS: what is in the room ───────────────────────────\n   { draw: 'sofa', x: 5, name: 'Black leather sofa', story: 'Its story.' }\n   draw   window door plant lamp sofa chair table cabinet fridge counter\n          tv bed mannequin sewing panel car sink toilet tub\n   x      left edge, 0 (far left) to about 350 (far right). Put windows first.\n   name   a name makes it tappable in the tour; no name = decoration only.\n   wall   front (default), right, back or left.\n   dy     moves a drawing up (negative) or down (positive), e.g. dy: -30.\n   Your own decoration picture instead of a drawing:\n   { img: 'images/deco/vase.png', wall: 'left', x: 80, y: 90, w: 60 }\n   A wall panel that opens full size when tapped:\n   { panel: 'images/panel-kitchen.jpg', x: 150, name: 'Panel title' }\n\n   ── BLANK ROOM TO COPY ─────────────────────────────────────\n   {\n     id: 'pantry',\n     title: 'Pantry',\n     home: false,\n     exhibit: true,\n     wall: 'cream',            // cream, mint, blush or sunny (or a hex code like '#FFF4E4')\n     plan: [1, 1, 1, 1],\n     description: 'Write one or two sentences about the room.',\n     objects: [\n       { draw: 'window', x: 40 },\n       { draw: 'cabinet', x: 150, name: 'Wooden shelf', story: 'Its story.' },\n     ],\n   },\n   ============================================================ */\n\n// Wall colours you can use in \"wall:\" (or type a hex code)\nconst WALLS = { cream: '#FFF4E4', mint: '#D5F0EC', blush: '#FFDDE3', sunny: '#FFF0B8' };\n// Colours the floor-plan blocks take turns using (the logo's pink, teal and yellow)\nconst PLAN_COLORS = ['#F26B83', '#35B8AB', '#F5C32C'];\n// Shown when an object has no story written yet.\nconst TODO = 'Placeholder. Add what visitors should know about this object.';\n\n";
+const FOOT = "\n/* ============================================================\n   ⛔ STOP: nothing to edit below this line.\n   This part gets the list above ready for the pages and the tour.\n   ============================================================ */\n// Preview from the editor (open index.html?preview): use the draft saved in this browser instead of the lists above.\nif (/[?&]preview\\b/.test(location.search)) try {\n  const d = JSON.parse(localStorage.getItem('bm-draft'));\n  d.rooms.forEach((r) => (r.items || []).forEach((o) => { if (o.img && d.pics[o.img]) o.img = d.pics[o.img]; }));\n  ROOMS.splice(0, ROOMS.length, ...d.rooms);\n  CONNECTIONS.splice(0, CONNECTIONS.length, ...d.conn);\n  Object.keys(EXITS).forEach((k) => delete EXITS[k]);\n  Object.assign(EXITS, d.exits);\n  document.title = 'PREVIEW · ' + document.title;\n} catch (e) { console.warn('No editor draft to preview.', e); }\n\nconst floor$ = (id) => FLOORS.find((f) => f.id === id) || { level: '', name: '' };\nconst room$ = (id) => ROOMS.find((r) => r.id === id);\nconst roomName = (r) => (r.number ? r.number + ': ' : '') + r.title;\nROOMS.forEach((r, i) => {\n  r.floor = r.floor || (i ? ROOMS[i - 1].floor : FLOORS[0].id);   // no floor given = the same as the room above\n  r.wall = WALLS[r.wall] || r.wall;                                // colour name -> hex code\n  r.color = r.color || PLAN_COLORS[i % PLAN_COLORS.length];\n  r.exhibit = r.exhibit !== false;\n  r.home = r.home === true;\n  r.blurb = r.blurb || r.description || '';\n  r.items = r.items || (r.objects || []).map((o) => (o.name ? { ...o, story: o.story || TODO } : o));\n  r.floorLevel = floor$(r.floor).level;\n});\n\n// A room that no door mentions is joined to the room above it, on a wall that is still free.\nconst OPPOSITE = { right: 'left', front: 'back', left: 'right', back: 'front' };\nconst usedWalls = (id) => [\n  ...CONNECTIONS.filter((c) => c[0] === id).map((c) => c[1]),\n  ...CONNECTIONS.filter((c) => c[2] === id).map((c) => c[3]),\n  ...(EXITS[id] || []).map((e) => e.wall),\n];\nROOMS.forEach((r, i) => {\n  if (!i || CONNECTIONS.some((c) => c[0] === r.id || c[2] === r.id)) return;\n  const prev = ROOMS[i - 1], count = (w) => prev.items.filter((o) => (o.wall || 'front') === w).length;   // prefer a wall with little on it\n  const wall = ['right', 'front', 'left', 'back'].filter((w) => !usedWalls(prev.id).includes(w)).sort((a, b) => count(a) - count(b))[0];\n  if (wall) CONNECTIONS.push([prev.id, wall, r.id, OPPOSITE[wall]]);\n});\n\nfunction getDoors(id) {\n  const doors = [];\n  for (const [a, wa, b, wb, o = {}] of CONNECTIONS) {\n    if (a === id) doors.push({ wall: wa, to: b, label: o.label || roomName(room$(b)) });\n    if (b === id) doors.push({ wall: wb, to: a, label: o.backLabel || roomName(room$(a)) });\n  }\n  for (const e of EXITS[id] || []) doors.push({ ...e, exit: true });\n  return doors;\n}\n";
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const SIDES = ['front', 'right', 'back', 'left'];
+const OPP = { right: 'left', front: 'back', left: 'right', back: 'front' };
+const NAMES = Object.fromEntries(Object.entries(WALLS).map(([k, v]) => [v, k]));
+const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'room';
+
+let W, CONN, EX, PICS = {}, cur = 0, wall = 'front', sel = -1;
+
+/* ---------- starting point and draft ---------- */
+function fresh() {
+  W = clone(ROOMS).map((r) => { delete r.objects; delete r.description; delete r.floorLevel; return r; });
+  CONN = clone(CONNECTIONS); EX = clone(EXITS); PICS = {};
+}
+function init() {
+  fresh();
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem('bm-draft')); } catch (e) {}
+  if (d && d.rooms && confirm(`You have unsaved changes from ${new Date(d.t).toLocaleString()}.\n\nOK = keep working on them\nCancel = start again from the published version`)) {
+    W = d.rooms; CONN = d.conn; EX = d.exits; PICS = d.pics || {};
+  } else { try { localStorage.removeItem('bm-draft'); } catch (e) {} }
+  cur = 0; renderAll();
+}
+let tm;
+function saveNow() {
+  clearTimeout(tm);
+  try { localStorage.setItem('bm-draft', JSON.stringify({ rooms: W, conn: CONN, exits: EX, pics: PICS, t: Date.now() })); $('#saved').textContent = 'Draft saved in this browser'; }
+  catch (e) { $('#saved').textContent = 'Could not keep a draft (too many pictures?). Download your update soon.'; }
+}
+const save = () => { clearTimeout(tm); tm = setTimeout(saveNow, 300); };
+
+/* ---------- doors (same rules as the site) ---------- */
+const nameOf = (id) => { const r = W.find((x) => x.id === id); return r ? (r.number ? r.number + ': ' : '') + r.title : id; };
+function wallsUsed(id) {
+  return [...CONN.filter((c) => c[0] === id).map((c) => c[1]), ...CONN.filter((c) => c[2] === id).map((c) => c[3]), ...(EX[id] || []).map((e) => e.wall)];
+}
+function doorsOn(id, w) {
+  const out = [];
+  CONN.forEach(([a, wa, b, wb, o = {}]) => { if (a === id && wa === w) out.push(o.label || nameOf(b)); if (b === id && wb === w) out.push(o.backLabel || nameOf(a)); });
+  (EX[id] || []).forEach((e) => { if (e.wall === w) out.push(e.label); });
+  return out;
+}
+
+/* ---------- rendering ---------- */
+function renderAll() { renderRooms(); renderSettings(); renderTabs(); renderCanvas(); renderPalette(); renderInspector(); }
+
+function renderRooms() {
+  $('#rooms').innerHTML = W.map((r, i) => `<button data-room="${i}" class="${i === cur ? 'on' : ''}">${esc(r.title)}<small>${esc(floor$(r.floor).level)}${r.number ? ' · ' + esc(r.number) : ''}</small></button>`).join('');
+}
+function renderSettings() {
+  const r = W[cur];
+  const hex = r.wall;
+  $('#settings').innerHTML = `
+    <label>Name</label><input type="text" id="s-title" value="${esc(r.title)}">
+    <label>Floor</label><select id="s-floor">${FLOORS.map((f) => `<option value="${f.id}"${f.id === r.floor ? ' selected' : ''}>${esc(f.level)}</option>`).join('')}</select>
+    <label>Wall colour</label>
+    <div class="row">${Object.entries(WALLS).map(([n, h]) => `<button class="sw${h === hex ? ' on' : ''}" data-wallcolor="${h}" style="background:${h}" title="${n}"></button>`).join('')}
+      <input type="color" id="s-color" value="${/^#[0-9a-f]{6}$/i.test(hex) ? hex : '#FFF4E4'}" title="Any colour"></div>
+    <label>Description</label><textarea id="s-desc">${esc(r.blurb)}</textarea>
+    <label><input type="checkbox" id="s-home"${r.home ? ' checked' : ''}> Show on the Home page</label>
+    <label><input type="checkbox" id="s-ex"${r.exhibit ? ' checked' : ''}> Show on the Exhibit page</label>`;
+}
+function renderTabs() {
+  const r = W[cur];
+  $('#tabs').innerHTML = SIDES.map((w) => `<button data-wall="${w}" class="${w === wall ? 'on' : ''}">${w[0].toUpperCase() + w.slice(1)} wall (${r.items.filter((o) => (o.wall || 'front') === w).length})</button>`).join('');
+}
+const picSrc = (p) => PICS[p] || p;
+const itemSVG = (o) => drawItem({ ...o, img: o.img && picSrc(o.img) });
+
+function renderCanvas() {
+  const r = W[cur];
+  let s = `<svg id="cv" viewBox="0 -32 400 262" role="img" aria-label="${esc(r.title)}, ${wall} wall">
+    <rect x="0" y="-32" width="400" height="232" fill="${r.wall}"/><rect x="0" y="200" width="400" height="30" fill="#8A5A3C"/>
+    <line x1="0" y1="200" x2="400" y2="200" stroke="#1B3A38" stroke-width="3"/>`;
+  r.items.forEach((o, i) => { if ((o.wall || 'front') !== wall) return;
+    s += `<g class="it" data-i="${i}"${o.dy ? ` transform="translate(0 ${o.dy})"` : ''}>${itemSVG(o)}</g>`; });
+  doorsOn(r.id, wall).forEach((label, k) => { s += `<rect class="dz" x="154" y="37" width="98" height="163"/><text class="dz-t" x="158" y="${50 + k * 11}">Door: ${esc(label).slice(0, 22)}</text>`; });
+  if (wall === 'back') s += `<rect class="dz" x="0" y="-12" width="400" height="38"/><text class="dz-t" x="6" y="-1">The room name is shown here</text>`;
+  s += '</svg>';
+  $('#stage').innerHTML = s;
+  if (sel >= 0 && r.items[sel] && (r.items[sel].wall || 'front') === wall) {
+    const g = $(`#cv [data-i="${sel}"]`);
+    try {
+      const b = g.getBBox();
+      g.insertAdjacentHTML('beforeend', `<rect class="sel-box" x="${b.x - 2}" y="${b.y - 2}" width="${b.width + 4}" height="${b.height + 4}"/>` +
+        (r.items[sel].img ? `<circle class="handle" data-handle="1" cx="${b.x + b.width + 2}" cy="${b.y + b.height + 2}" r="5"/>` : ''));
+    } catch (e) {}
+  }
+}
+
+function renderPalette() {
+  const used = [...new Set(W.flatMap((r) => r.items.map((o) => o.img).filter(Boolean)))];
+  const pics = [...new Set([...Object.keys(PICS), ...used])];
+  $('#pal').innerHTML = `<button class="pal up" data-upload="1"><div style="height:56px;display:grid;place-items:center;font-size:1.6rem">+</div>Add picture</button>` +
+    pics.map((p) => `<button class="pal" draggable="true" data-kind="img" data-val="${esc(p)}"><img src="${esc(picSrc(p))}" alt="">my picture</button>`).join('') +
+    Object.keys(FURN).map((k) => `<button class="pal" draggable="true" data-kind="draw" data-val="${k}"><svg viewBox="-10 30 200 180">${FURN[k](0)}</svg>${k}</button>`).join('');
+}
+
+function renderInspector() {
+  const r = W[cur], o = r.items[sel], el = $('#inspector');
+  if (!o) { el.innerHTML = `<h2>Selected item</h2><p class="hint">Click something on the wall to name it, tell its story, resize it or move it to another wall.</p>
+    <p class="hint"><b>Named</b> items become tappable in the tour and are listed on the Exhibit page. Items with no name are just decoration.</p>`; return; }
+  el.innerHTML = `<h2>${o.img ? 'Picture' : o.panel ? 'Wall panel' : esc(o.draw || 'Item')}</h2>
+    <label>Name (makes it tappable)</label><input type="text" id="i-name" value="${esc(o.name || '')}" placeholder="Leave empty for decoration">
+    <label>Story / label text</label><textarea id="i-story" ${o.name ? '' : 'disabled'}>${esc(o.name ? (o.story === TODO ? '' : o.story) : '')}</textarea>
+    <label>Wall</label><select id="i-wall">${SIDES.map((w) => `<option value="${w}"${(o.wall || 'front') === w ? ' selected' : ''}>${w}</option>`).join('')}</select>
+    ${o.img ? `<label>Size</label><input type="range" id="i-size" min="8" max="300" value="${o.w || 60}">` : ''}
+    <div class="row"><button data-act="dup">Duplicate</button><button data-act="front">Bring forward</button><button data-act="back">Send back</button><button data-act="remove">Delete</button></div>`;
+}
+
+/* ---------- adding things ---------- */
+function addItem(kind, val, x, y) {
+  const r = W[cur]; let o;
+  if (kind === 'draw') { o = { draw: val, x: Math.max(0, Math.round(x ?? 20)) }; }
+  else { const m = PICMETA[val] || { w: 60, h: 60 }, ratio = m.h / m.w; let w = 60; if (w * ratio > 100) w = Math.round(100 / ratio);
+    o = { img: val, x: Math.round(x ?? 20), y: Math.round(y ?? 80), w, h: Math.round(w * ratio * 10) / 10 }; }
+  if (wall !== 'front') o.wall = wall;
+  r.items.push(o); sel = r.items.length - 1;
+  renderTabs(); renderCanvas(); renderInspector(); save();
+}
+const PICMETA = {};
+const loadImg = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+async function addPics(files) {
+  for (const f of files) {
+    try {
+      const im = await loadImg(URL.createObjectURL(f)), k = Math.min(1, 600 / im.naturalWidth);
+      const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      const png = /png|webp|gif|svg/.test(f.type), path = `images/deco/${slug(f.name.replace(/\.[^.]+$/, ''))}-${Date.now().toString(36)}.${png ? 'png' : 'jpg'}`;
+      PICS[path] = c.toDataURL(png ? 'image/png' : 'image/jpeg', .85); PICMETA[path] = { w: c.width, h: c.height };
+    } catch (e) { alert(`Could not read ${f.name}.`); }
+  }
+  renderPalette(); save();
+}
+async function useExisting(p) { // a picture already on the site: learn its shape first
+  if (!PICMETA[p]) { try { const im = await loadImg(picSrc(p)); PICMETA[p] = { w: im.naturalWidth, h: im.naturalHeight }; } catch (e) {} }
+}
+
+/* ---------- rooms ---------- */
+function freeCell(floor) {
+  const taken = new Set();
+  W.filter((r) => r.floor === floor && r.plan).forEach((r) => { for (let c = r.plan[0]; c < r.plan[0] + r.plan[2]; c++) for (let w = r.plan[1]; w < r.plan[1] + r.plan[3]; w++) taken.add(c + ':' + w); });
+  for (let w = 1; w <= 3; w++) for (let c = 1; c <= 4; c++) if (!taken.has(c + ':' + w)) return [c, w, 1, 1];
+}
+function newRoom() {
+  const t = (prompt('Name of the new room?') || '').trim(); if (!t) return;
+  let id = slug(t), n = 2; while (W.some((r) => r.id === id)) id = slug(t) + '-' + n++;
+  const prev = W[cur], r = { id, floor: prev.floor, title: t, home: false, exhibit: true, wall: WALLS.cream, color: PLAN_COLORS[W.length % 3], blurb: 'Describe the room.', items: [] };
+  const cell = freeCell(prev.floor); if (cell) r.plan = cell;
+  W.splice(cur + 1, 0, r);
+  const count = (x) => prev.items.filter((o) => (o.wall || 'front') === x).length;   // prefer a wall with little on it
+  const w = ['right', 'front', 'left', 'back'].filter((x) => !wallsUsed(prev.id).includes(x)).sort((a, b) => count(a) - count(b))[0];
+  if (w) CONN.push([prev.id, w, id, OPP[w]]); else alert(`${prev.title} has no free wall for a door. The new room was added but is not connected yet.`);
+  cur++; sel = -1; wall = 'front'; renderAll(); save();
+}
+function delRoom() {
+  if (W.length < 2 || !confirm(`Delete “${W[cur].title}”? Its objects and doors go with it.`)) return;
+  const id = W[cur].id; W.splice(cur, 1);
+  CONN = CONN.filter((c) => c[0] !== id && c[2] !== id); delete EX[id];
+  cur = Math.max(0, cur - 1); sel = -1; renderAll(); save();
+}
+function moveRoom(d) { const j = cur + d; if (j < 0 || j >= W.length) return; [W[cur], W[j]] = [W[j], W[cur]]; cur = j; renderRooms(); save(); }
+
+/* ---------- events ---------- */
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.room) { cur = +t.dataset.room; sel = -1; wall = 'front'; renderAll(); }
+  else if (t.dataset.wall) { wall = t.dataset.wall; sel = -1; renderTabs(); renderCanvas(); renderInspector(); }
+  else if (t.dataset.wallcolor) { W[cur].wall = t.dataset.wallcolor; renderSettings(); renderCanvas(); save(); }
+  else if (t.dataset.upload) $('#file').click();
+  else if (t.dataset.kind) { (t.dataset.kind === 'img' ? useExisting(t.dataset.val) : Promise.resolve()).then(() => addItem(t.dataset.kind, t.dataset.val)); }
+  else if (t.dataset.act) act(t.dataset.act);
+});
+function act(a) {
+  const r = W[cur], o = r.items[sel]; if (!o) return;
+  if (a === 'remove') { r.items.splice(sel, 1); sel = -1; }
+  else if (a === 'dup') { r.items.push({ ...o, x: o.x + 14, ...(o.name ? { name: o.name + ' (copy)' } : {}) }); sel = r.items.length - 1; }
+  else if (a === 'front' && sel < r.items.length - 1) { [r.items[sel], r.items[sel + 1]] = [r.items[sel + 1], r.items[sel]]; sel++; }
+  else if (a === 'back' && sel > 0) { [r.items[sel], r.items[sel - 1]] = [r.items[sel - 1], r.items[sel]]; sel--; }
+  renderTabs(); renderCanvas(); renderInspector(); save();
+}
+document.addEventListener('input', (e) => {
+  const r = W[cur], o = r.items[sel], id = e.target.id;
+  if (id === 's-title') { r.title = e.target.value; renderRooms(); }
+  else if (id === 's-floor') { r.floor = e.target.value; r.plan = freeCell(r.floor); if (!r.plan) delete r.plan; renderRooms(); }
+  else if (id === 's-color') { r.wall = e.target.value.toUpperCase(); renderCanvas(); }
+  else if (id === 's-desc') r.blurb = e.target.value;
+  else if (id === 's-home') r.home = e.target.checked;
+  else if (id === 's-ex') r.exhibit = e.target.checked;
+  else if (o && id === 'i-name') {
+    const v = e.target.value; if (v.trim()) { o.name = v; o.story = o.story || TODO; } else { delete o.name; delete o.story; }
+    $('#i-story').disabled = !v.trim();
+  }
+  else if (o && id === 'i-story') o.story = e.target.value.trim() || TODO;
+  else if (o && id === 'i-size') { const k = (o.h || o.w) / (o.w || 1); o.w = +e.target.value; o.h = Math.round(o.w * k * 10) / 10; renderCanvas(); }
+  else return;
+  save();
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'i-wall' && W[cur].items[sel]) { const o = W[cur].items[sel]; if (e.target.value === 'front') delete o.wall; else o.wall = e.target.value; wall = e.target.value; sel = W[cur].items.indexOf(o); renderTabs(); renderCanvas(); save(); }
+  if (e.target.id === 'file') { addPics([...e.target.files]); e.target.value = ''; }
+});
+
+// dragging items on the wall
+function svgPt(e) { const s = $('#cv'), p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); }
+let drag = null;
+$('#stage').addEventListener('pointerdown', (e) => {
+  const r = W[cur], h = e.target.closest('[data-handle]'), g = e.target.closest('[data-i]');
+  if (h && r.items[sel]) { const o = r.items[sel]; drag = { mode: 'size', o, p0: svgPt(e), w0: o.w, k: o.h / o.w }; e.preventDefault(); return; }
+  if (g) { sel = +g.dataset.i; const o = r.items[sel];
+    drag = { mode: 'move', o, p0: svgPt(e), x0: o.x, y0: o.img ? (o.y ?? 100) : (o.dy || 0) };
+    renderCanvas(); renderInspector(); e.preventDefault(); }
+  else { sel = -1; renderCanvas(); renderInspector(); }
+});
+window.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const p = svgPt(e), dx = p.x - drag.p0.x, dy = p.y - drag.p0.y, o = drag.o;
+  if (drag.mode === 'size') { o.w = Math.max(8, Math.round(drag.w0 + dx)); o.h = Math.round(o.w * drag.k * 10) / 10; }
+  else { o.x = Math.round(drag.x0 + dx); if (o.img) o.y = Math.round(drag.y0 + dy); else o.dy = Math.round(drag.y0 + dy) || undefined; }
+  renderCanvas();
+});
+window.addEventListener('pointerup', () => { if (drag) { drag = null; save(); } });
+window.addEventListener('pointercancel', () => { drag = null; });
+window.addEventListener('keydown', (e) => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || sel < 0) return;
+  const o = W[cur].items[sel]; if (!o) return;
+  if (e.key === 'Delete' || e.key === 'Backspace') { act('remove'); e.preventDefault(); }
+  else if (/^Arrow(Left|Right)$/.test(e.key)) { o.x += e.key === 'ArrowLeft' ? -2 : 2; renderCanvas(); save(); e.preventDefault(); }
+});
+// dragging from the palette onto the wall
+$('#pal').addEventListener('dragstart', (e) => { const b = e.target.closest('.pal'); if (b && b.dataset.kind) e.dataTransfer.setData('text/plain', b.dataset.kind + '|' + b.dataset.val); });
+$('#stage').addEventListener('dragover', (e) => e.preventDefault());
+$('#stage').addEventListener('drop', async (e) => {
+  e.preventDefault(); const [kind, val] = (e.dataTransfer.getData('text/plain') || '').split('|'); if (!kind) return;
+  const p = svgPt(e); if (kind === 'img') await useExisting(val);
+  addItem(kind, val, p.x - (kind === 'img' ? 30 : 30), p.y - 30);
+});
+
+/* ---------- saving to files ---------- */
+const q = (s) => "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+const key = (k) => (/^[a-z_]\w*$/i.test(k) ? k : q(k));
+function val(v, k) {
+  if (k === 'story' && v === TODO) return 'TODO';
+  if (Array.isArray(v)) return '[' + v.map((x) => val(x)).join(', ') + ']';
+  if (v && typeof v === 'object') return ser(v);
+  return typeof v === 'string' ? q(v) : String(v);
+}
+const ser = (o) => '{ ' + Object.entries(o).filter(([, v]) => v !== undefined).map(([k, v]) => `${key(k)}: ${val(v, k)}`).join(', ') + ' }';
+const ORDER = ['draw', 'img', 'panel', 'wall', 'x', 'y', 'dy', 'w', 'h', 'name', 'story'];
+function itemLine(o) {
+  const p = {}; ORDER.forEach((k) => { if (o[k] !== undefined && !(k === 'wall' && o[k] === 'front') && !(k === 'dy' && !o[k])) p[k] = o[k]; });
+  return '      ' + ser(p) + ',';
+}
+function roomBlock(r) {
+  const L = [`    id: ${q(r.id)},`, `    floor: ${q(r.floor)},`];
+  if (r.number) L.push(`    number: ${q(r.number)},`);
+  L.push(`    title: ${q(r.title)},`);
+  if (r.theme) L.push(`    theme: ${q(r.theme)},`);
+  L.push(`    home: ${!!r.home},`, `    exhibit: ${r.exhibit !== false},`, `    wall: ${q(NAMES[r.wall] || r.wall)},`, `    color: ${q(r.color)},`);
+  if (r.plan) L.push(`    plan: [${r.plan.join(', ')}],`);
+  L.push(`    description: ${q(r.blurb || '')},`, '    objects: [', ...r.items.map(itemLine), '    ],');
+  return '  {\n' + L.join('\n') + '\n  },';
+}
+function buildData() {
+  return HEAD + `//@@DATA-START (the editor rewrites everything between the two @@ markers)
+// The floors, bottom up. A room's "floor" is one of these ids.
+const FLOORS = [
+${FLOORS.map((f) => '  ' + ser(f) + ',').join('\n')}
+];
+
+const ROOMS = [
+${W.map(roomBlock).join('\n')}
+];
+
+/* ============================================================
+   DOORS: [roomA, wallA, roomB, wallB] = a door on roomA's wallA leads to roomB,
+   arriving through roomB's wallB. Walls: front, right, back, left. They work both ways.
+   A new room that is not listed here gets a door from the room above it, on a free wall.
+   ============================================================ */
+const CONNECTIONS = [
+${CONN.map((c) => '  ' + val(c) + ',').join('\n')}
+];
+const EXITS = { ${Object.entries(EX).map(([k, v]) => k + ': [' + v.map((e) => ser(e)).join(', ') + ']').join(', ')} };  // doors out of the tour
+//@@DATA-END
+` + FOOT;
+}
+function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+async function exportAll() {
+  saveNow();
+  const data = buildData(), used = usedPics();
+  if (!window.JSZip) { download('data.js', new Blob([data], { type: 'text/javascript' })); alert('Downloaded data.js. Put it in the js folder.' + (used.length ? '\nYour new pictures could not be bundled (no internet for the zip tool); re-add them to images/deco by hand.' : '')); return; }
+  const zip = new JSZip(); zip.file('js/data.js', data);
+  used.forEach((p) => zip.file(p, PICS[p].split(',')[1], { base64: true }));
+  download('museum-update.zip', await zip.generateAsync({ type: 'blob' }));
+  alert('Downloaded museum-update.zip.\n\nUnzip it into the website folder and let it replace js/data.js. New pictures go into images/deco.');
+}
+/* ---------- Publish straight to the website (GitHub) ----------
+   Sends js/data.js and any new pictures to the repository in ONE commit. GitHub Pages then updates the
+   live site by itself. The access token is typed in by the person publishing; it is never written in this file. */
+const GH = (() => { // On GitHub Pages the repository comes from the web address; anywhere else the default below is used.
+  const host = location.hostname, seg = location.pathname.split('/')[1];
+  return host.endsWith('.github.io') && seg && !seg.includes('.') ? { repo: `${host.split('.')[0]}/${seg}`, branch: 'main' } : { repo: 'iruji/bahay-modernismo', branch: 'main' };
+})();
+const usedPics = () => [...new Set(W.flatMap((r) => r.items.map((o) => o.img).filter((p) => p && PICS[p])))];
+const toBase64 = (text) => { const b = new TextEncoder().encode(text); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(bin); };
+
+async function gh(path, token, method = 'GET', body) {
+  const res = await fetch(`https://api.github.com/repos/${$('#pub-repo').value.trim()}${path}`, {
+    method, body: body && JSON.stringify(body),
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.message || res.statusText); e.status = res.status; throw e; }
+  return data;
+}
+function explain(e) { // what went wrong, in plain words
+  if (e.status === 401) return 'GitHub did not accept that token. It may be mistyped or expired. Ask for a new one.';
+  if (e.status === 403) return 'This token is not allowed to change the website. It needs “Contents: Read and write” on the repository.';
+  if (e.status === 404) return 'GitHub could not find the repository or branch, or the token does not cover it. Check the name under Advanced.';
+  if (e.status === 409 || e.status === 422) return 'The website changed while you were publishing. Please press Publish now again.';
+  if (e instanceof TypeError) return 'Could not reach GitHub. Check the internet connection (some school networks block it).';
+  return 'Something went wrong: ' + e.message;
+}
+async function publish() {
+  const token = $('#pub-token').value.trim(), branch = $('#pub-branch').value.trim() || 'main';
+  const say = (t, cls = '') => { $('#pub-msg').textContent = t; $('#pub-msg').className = cls; };
+  if (!token) return say('Paste the access token first.', 'bad');
+  $('#pub-go').disabled = true; say('Publishing… please wait.');
+  try {
+    saveNow();
+    const files = [{ path: 'js/data.js', content: toBase64(buildData()) }, ...usedPics().map((p) => ({ path: p, content: PICS[p].split(',')[1] }))];
+    const ref = await gh(`/git/ref/heads/${branch}`, token);
+    const base = await gh(`/git/commits/${ref.object.sha}`, token);
+    const tree = [];
+    for (const f of files) { const b = await gh('/git/blobs', token, 'POST', { content: f.content, encoding: 'base64' }); tree.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha }); }
+    const t = await gh('/git/trees', token, 'POST', { base_tree: base.tree.sha, tree });
+    const c = await gh('/git/commits', token, 'POST', { message: 'Update rooms from the editor', tree: t.sha, parents: [ref.object.sha] });
+    await gh(`/git/refs/heads/${branch}`, token, 'PATCH', { sha: c.sha });
+    try { if ($('#pub-remember').checked) localStorage.setItem('bm-token', token); else localStorage.removeItem('bm-token'); } catch (e) {}
+    say('Published! The live website updates in about a minute or two. Then refresh it (Ctrl+Shift+R) to see the change.', 'ok');
+  } catch (e) { say(explain(e), 'bad'); }
+  $('#pub-go').disabled = false;
+}
+$('#publish').onclick = () => {
+  let saved = ''; try { saved = localStorage.getItem('bm-token') || ''; } catch (e) {}
+  $('#pub-token').value = saved; $('#pub-remember').checked = !!saved;
+  $('#pub-repo').value = GH.repo; $('#pub-branch').value = GH.branch; $('#pub-msg').textContent = '';
+  $('#pub').showModal();
+};
+$('#pub-go').onclick = publish;
+$('#pub-x').onclick = () => $('#pub').close();
+
+$('#download').onclick = exportAll;
+$('#preview').onclick = () => { saveNow(); window.open(`index.html?preview#tour/${W[cur].id}`, '_blank'); };
+$('#startover').onclick = () => { if (confirm('Throw away your unsaved changes and start again from the published version?')) { try { localStorage.removeItem('bm-draft'); } catch (e) {} fresh(); cur = 0; sel = -1; renderAll(); $('#saved').textContent = ''; } };
+$('#new').onclick = newRoom; $('#del').onclick = delRoom; $('#up').onclick = () => moveRoom(-1); $('#dn').onclick = () => moveRoom(1);
+
+init();
+</script>
+</body>
+</html>

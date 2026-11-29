@@ -98,7 +98,7 @@ nav a.go.on { background: var(--teal); }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='125' height='10'%3E%3Crect width='4' height='10' fill='%234B3326'/%3E%3C/svg%3E"); }
 .ceil  { transform: translateY(-300px) rotateX(-90deg); background: #F3EBDD; }
 .art, .art svg { width: 100%; height: 100%; display: block; }
-.sign { margin-top: 50px; text-align: center; font: 90px 'Abril Fatface', Georgia, serif; color: var(--red); }
+.sign { position: absolute; left: 0; right: 0; top: 50px; margin: 0; pointer-events: none; text-align: center; font: 90px 'Abril Fatface', Georgia, serif; color: var(--red); }
 .door { position: absolute; left: 380px; bottom: 0; width: 240px; height: 400px; padding: 14px; cursor: pointer;
   background: var(--ink); border: 10px solid var(--mustard); color: var(--white); font: 700 26px/1.15 Lora, serif; overflow-wrap: anywhere; }
 .door b { display: block; width: 90px; height: 90px; margin: 30px auto 18px; border-radius: 50%; background: var(--white); color: var(--ink); font-size: 52px; line-height: 90px; }

@@ -6,16 +6,25 @@
    ============================================================ */
 const $ = (s) => document.querySelector(s);
 const PAGES = ['home', 'about', 'exhibit', 'contact', 'tour'];
-const MAIN = ROOMS.filter((r) => r.main);
 
 /* ---------- 1. Build the pages ---------- */
-// The floor plans and gallery cards (shown on the Exhibit page, below the house rooms)
-const galleries = () => `<h2>The galleries</h2>
-    <p class="block">Pick a room on the plan to step inside the virtual tour, or follow the numbers for the recommended walkthrough.</p>
-    ${FLOORS.map((f) => `<h2>${f.level}: ${f.name}</h2><div class="plan">${f.galleries.map((g) => `<a class="cell" href="#tour/${g.id}"
-      style="grid-column:${g.grid[0]} / span ${g.grid[2]};grid-row:${g.grid[1]} / span ${g.grid[3]};background:${g.color}"><span>${g.number}</span><b>${g.title}</b></a>`).join('')}</div>
-      <div class="cards">${f.galleries.map((g) => `<a class="room-card" href="#tour/${g.id}" style="--c:${g.color}">${pic(g)}
-      <div><h3>${g.number}: ${g.title}</h3><p><em>${g.theme}</em></p><p>${g.blurb}</p></div></a>`).join('')}</div>`).join('')}</div>`;
+// The Exhibit page: one section per floor, with its coloured plan and an article for every room on it.
+// It reads the same ROOMS list as the tour (data.js), so a room edited for the tour shows up here too.
+const planFor = (f) => { const rs = ROOMS.filter((r) => r.floor === f.id && r.plan);
+  return rs.length ? `<div class="plan">${rs.map((r) => `<a class="cell" href="#tour/${r.id}"
+    style="grid-column:${r.plan[0]} / span ${r.plan[2]};grid-row:${r.plan[1]} / span ${r.plan[3]};background:${r.color}"><span>${r.number || ''}</span><b>${r.title}</b></a>`).join('')}</div>` : ''; };
+const article = (r, i) => `<article class="ex${i % 2 ? ' flip' : ''}" id="ex-${r.id}"><div class="ex-pic">${pic(r, `images/${r.id}-1.jpg`)}</div>
+  <div class="ex-txt"><p class="eyebrow">${[r.floorLevel, r.number].filter(Boolean).join(' · ')}</p><h2>${r.title}</h2>${r.theme ? `<p><em>${r.theme}</em></p>` : ''}<p>${r.blurb}</p>
+    ${r.items.some((o) => o.name) ? `<h3 style="margin-top:14px">In this room</h3>
+    <ul class="objs">${r.items.filter((o) => o.name).slice(0, 4).map((o) => `<li><b>${o.name}</b>${o.story || TODO}</li>`).join('')}</ul>` : ''}
+    <p><a href="#tour/${r.id}">Walk through this room</a></p></div></article>`;
+// The rooms come first (the house, then the galleries floor by floor), the floor plans after them.
+const exhibitRooms = () => { let n = 0;
+  const order = [...FLOORS.filter((f) => f.id === 'house'), ...FLOORS.filter((f) => f.id !== 'house')];
+  return order.map((f) => ROOMS.filter((r) => r.floor === f.id && r.exhibit !== false).map((r) => article(r, n++)).join('')).join(''); };
+const floorPlans = () => `<h2>The floor plans</h2>
+  <p class="block">Pick a room on a plan to step inside the virtual tour.</p>
+  ${FLOORS.filter((f) => ROOMS.some((r) => r.floor === f.id && r.plan)).map((f) => `<h3 style="margin-top:20px">${f.level}: ${f.name}</h3>${planFor(f)}`).join('')}`;
 
 // A room picture: the drawing from furniture.js, with the photo laid over it when the photo exists.
 const pic = (r, src) => { const p = src || r.img;
@@ -39,8 +48,9 @@ function findPhotos(id) {
 // More than one photo: small buttons under the big one swap it.
 function addThumbs(r) {
   findPhotos(r.id).then((p) => {
-    if (p.length < 2) return;
-    $('#ex-' + r.id + ' .ex-pic').insertAdjacentHTML('beforeend', `<div class="thumbs">${p.map((src, k) =>
+    const box = $('#ex-' + r.id + ' .ex-pic');
+    if (p.length < 2 || !box) return;
+    box.insertAdjacentHTML('beforeend', `<div class="thumbs">${p.map((src, k) =>
       `<button class="${k ? '' : 'on'}" data-src="${src}" aria-label="Photo ${k + 1} of ${r.title}"><img src="${src}" alt=""></button>`).join('')}</div>`);
   });
 }
@@ -56,7 +66,7 @@ function buildPages() {
     <div class="wrap"><p class="script">Tungkol sa Museo</p><h2 class="first">About the museum</h2>
       <p class="block">${SITE.intro}</p><p><a href="#about">Read the full story</a></p>
       <h2>Explore the house</h2>
-      <div class="cards">${HOUSE.map((r) => `<a class="room-card" href="#exhibit/${r.id}" style="--c:${r.wall}">${pic(r, `images/${r.id}-1.jpg`)}
+      <div class="cards">${ROOMS.filter((r) => r.home).map((r) => `<a class="room-card" href="#exhibit/${r.id}" style="--c:${r.wall}">${pic(r, `images/${r.id}-1.jpg`)}
         <div><h3>${r.title}</h3><p>${r.blurb}</p></div></a>`).join('')}</div></div>
     <div class="wrap"><div class="ticket"><div><h3>Hours</h3><p>${SITE.hours}</p></div><div><h3>Admission</h3><p>${SITE.admission}</p></div>
       <div><h3>Find us</h3><p>${SITE.address}</p></div></div></div>`;
@@ -66,12 +76,9 @@ function buildPages() {
     <p><a class="btn red" href="#tour">Start virtual tour</a></p></div>`;
 
   $('#exhibit').innerHTML = `<div class="wrap"><p class="script">The house, room by room</p><h1>Exhibit</h1>
-    <p class="block">The main rooms of the house, as a Filipino family lived in them in the 1950s. Below them is the plan of the galleries. Start the virtual tour to walk through every room.</p>
-    ${HOUSE.map((r, i) => `<article class="ex${i % 2 ? ' flip' : ''}" id="ex-${r.id}"><div class="ex-pic">${pic(r, `images/${r.id}-1.jpg`)}</div>
-      <div class="ex-txt"><p class="eyebrow">Room ${i + 1} of ${HOUSE.length}</p><h2>${r.title}</h2><p>${r.blurb}</p>
-        <h3 style="margin-top:14px">In this room</h3>
-        <ul class="objs">${r.items.filter((o) => o[2]).slice(0, 3).map((o) => `<li><b>${o[2]}</b>${o[3]}</li>`).join('')}</ul></div></article>`).join('')}
-    ${galleries()}
+    <p class="block">The rooms of the museum and what is in them. The floor plans are at the bottom of the page. Start the virtual tour to walk through every room.</p>
+    ${exhibitRooms()}
+    ${floorPlans()}
     <p><a class="btn red" href="#tour">Start virtual tour</a></p></div>`;
 
   $('#contact').innerHTML = `<div class="wrap"><h1>Visit</h1><div class="contact"><div>
@@ -85,7 +92,7 @@ function buildPages() {
 
   $('#tour').innerHTML = `
     <div class="view" id="view"><div class="scene" id="scene"></div>
-      <div class="hud"><div class="plaque"><p class="script" id="t-count"></p><h1 id="t-title"></h1></div><span class="facing" id="facing"></span></div>
+      <div class="hud"><div class="plaque"><p class="script" id="t-count"></p><h1 id="t-title"></h1></div><div class="hud-r"><span class="facing" id="facing"></span><a class="exit" href="#home">Exit tour</a></div></div>
       <button class="turn l" id="tl" aria-label="Turn left">‹</button><button class="turn r" id="tr" aria-label="Turn right">›</button>
       <div class="tag" id="tag" hidden></div>
       <p class="vhint">Drag or use the arrows to turn · doors are on the walls · tap an object to read about it</p></div>
@@ -139,11 +146,9 @@ function drawRoom() {
   const r = ROOMS[room], doors = getDoors(r.id);
   const on = (wall) => doors.filter((d) => d.wall === wall)
     .map((d) => `<button class="door d-${wall}" data-to="${d.exit ? 'exit' : d.to}"><b>↑</b>${d.label}</button>`).join('');
+  const wallHTML = (w) => `<div class="w ${w}" style="background:${r.wall}"><div class="art">${roomSVG(r, true, w)}</div>${w === 'back' ? `<p class="sign">${r.title}</p>` : ''}${on(w)}</div>`;
   $('#scene').innerHTML = `
-    <div class="w front" style="background:${r.wall}"><div class="art">${roomSVG(r, true)}</div>${on('front')}</div>
-    <div class="w right" style="background:${r.wall}">${on('right')}</div>
-    <div class="w back" style="background:${r.wall}"><p class="sign">${r.title}</p>${on('back')}</div>
-    <div class="w left" style="background:${r.wall}">${on('left')}</div>
+    ${['front', 'right', 'back', 'left'].map(wallHTML).join('\n    ')}
     ${tiles()}`;
 }
 
@@ -173,9 +178,9 @@ function showRoom(n) {
   document.querySelectorAll('#chips button').forEach((b, i) => b.classList.toggle('on', i === room));
   const chips = $('#chips'), on = $('#chips .on'); // centre the active chip without scrolling the page
   chips.scrollLeft = on.offsetLeft - (chips.clientWidth - on.clientWidth) / 2;
-  $('#t-count').textContent = `${ROOMS[room].floorLevel} · ${ROOMS[room].number}`;
+  $('#t-count').textContent = `Room ${room + 1} of ${ROOMS.length}`;
   $('#t-title').textContent = ROOMS[room].title;
-  $('#t-blurb').textContent = `${ROOMS[room].theme}. ${ROOMS[room].blurb}`;
+  $('#t-blurb').textContent = [ROOMS[room].theme, ROOMS[room].blurb].filter(Boolean).join('. ');
   $('#tag').hidden = true;
 }
 
@@ -198,9 +203,9 @@ function walk(to) { // a door was tapped: 'exit' leaves the tour
 }
 
 function showTag(g) {
-  const [, , name, story, image] = ROOMS[room].items[g.dataset.i];
-  if (image) return openPanel(image, name); // a wall panel opens full size so it can be read
-  $('#tag').innerHTML = `<button class="x" aria-label="Close">×</button><h3>${name}</h3><p>${story || TODO}</p>`;
+  const o = ROOMS[room].items[g.dataset.i];
+  if (o.panel) return openPanel(o.panel, o.name); // a wall panel opens full size so it can be read
+  $('#tag').innerHTML = `<button class="x" aria-label="Close">×</button><h3>${o.name}</h3><p>${o.story || TODO}</p>`;
   $('#tag').hidden = false;
 }
 
@@ -236,14 +241,15 @@ function closePanel() { $('#lb').hidden = true; document.body.style.overflow = '
 /* ---------- Wiring ---------- */
 // Friendly warnings in the browser console (press F12) if a room in content.js is set up wrong
 function checkRooms() {
-  [[HOUSE, 'Exhibit rooms'], [ROOMS, 'Galleries']].forEach(([list, kind]) => {
-    const seen = new Set();
-    list.forEach((r) => {
-      if (seen.has(r.id)) console.warn(`${kind}: two rooms share the id "${r.id}". Every id must be different.`);
-      seen.add(r.id);
-      r.items.forEach((o) => { if (!FURN[o[0]]) console.warn(`${kind}, "${r.title}": there is no drawing called "${o[0]}".`); });
-    });
+  const seen = new Set(), taken = {};
+  ROOMS.forEach((r) => {
+    if (seen.has(r.id)) console.warn(`Two rooms share the id "${r.id}". Every id must be different.`);
+    seen.add(r.id);
+    r.items.forEach((o) => { if (o.draw && !o.img && !o.panel && !FURN[o.draw]) console.warn(`"${r.title}": there is no drawing called "${o.draw}".`); });
+    if (r.plan) for (let c = r.plan[0]; c < r.plan[0] + r.plan[2]; c++) for (let w = r.plan[1]; w < r.plan[1] + r.plan[3]; w++) {
+      const k = `${r.floor}:${c}:${w}`; if (taken[k]) console.warn(`On the plan, "${r.title}" overlaps "${taken[k]}".`); taken[k] = r.title; }
   });
+  CONNECTIONS.forEach(([a, , b]) => [a, b].forEach((id) => { if (!room$(id)) console.warn(`A door points to "${id}", which is not a room.`); }));
 }
 
 function start() {
@@ -256,7 +262,7 @@ function start() {
   $('#lb-x').onclick = closePanel;
   $('#lb-img').onclick = () => $('#lb').classList.toggle('zoom');
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#lb').hidden) closePanel(); });
-  HOUSE.forEach(addThumbs);
+  ROOMS.forEach(addThumbs);
   $('#exhibit').addEventListener('click', (e) => { // small photo buttons swap the big photo
     const b = e.target.closest('.thumbs button'); if (!b) return;
     const box = b.closest('.ex-pic'); box.querySelector('.pic img').src = b.dataset.src;

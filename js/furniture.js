@@ -31,15 +31,25 @@ const FURN = {
   sink:      x => R(x, 160, 50, 10, CRM) + R(x + 20, 170, 10, 30, CRM) + R(x + 22, 140, 6, 20, K),
   toilet:    x => R(x, 135, 28, 28, CRM) + R(x - 6, 163, 44, 37, CRM),
   tub:       x => R(x, 165, 100, 35, CRM) + R(x - 4, 158, 108, 8, PAP),
+  nightstand: x => R(x, 165, 36, 35, WD) + R(x + 4, 170, 28, 11, '#A5704A') + R(x + 4, 184, 28, 11, '#A5704A'),
+  cdplayer:  x => R(x, 172, 50, 6, WD) + R(x + 4, 178, 5, 22, WD) + R(x + 41, 178, 5, 22, WD) + R(x + 4, 150, 42, 22, K) + C(x + 18, 161, 7, CRM) + R(x + 30, 156, 12, 8, SKY),
+  stove:     x => R(x, 150, 50, 50, CRM) + R(x + 5, 168, 40, 26, PAP) + C(x + 14, 159, 4, K) + C(x + 36, 159, 4, K),
+  shelf:     x => R(x, 100, 70, 100, WD) + [128, 155, 182].map((y) => R(x + 3, y, 64, 4, '#A5704A')).join('') + R(x + 8, 112, 20, 16, MUS) + R(x + 38, 139, 20, 17, TEAL),
 };
 
 // A wall panel that shows a real image (see poster() in content.js): a cream frame with the picture inside
 const framed = (x, image) => R(x - 4, 32, 120, 112, CRM) + `<image href="${image}" x="${x}" y="36" width="112" height="104" preserveAspectRatio="xMidYMid meet"/>`;
 
-// Builds one room as an SVG picture: roof, back wall, floor, then the objects.
-// bare = true is the back wall for the 3D tour: just the wall and its objects (the tour has its own 3D floor and ceiling),
+// A decoration picture of your own (an item with "img"): x, y = top-left corner, w, h = size.
+const deco = (o) => `<image href="${o.img}" x="${o.x}" y="${o.y ?? 100}" width="${o.w ?? 60}" height="${o.h ?? o.w ?? 60}" preserveAspectRatio="xMidYMid meet"/>`;
+
+// One item: your own picture, a wall panel, or a built-in drawing. An unknown drawing name is skipped, not a crash.
+const drawItem = (o) => o.img ? deco(o) : o.panel ? framed(o.x, o.panel) : (FURN[o.draw] || (() => ''))(o.x);
+
+// Builds one wall of a room as an SVG picture (default: the front wall, which is also the picture on the Home and Exhibit cards).
+// bare = true is the wall for the 3D tour: just the wall and its objects (the tour has its own 3D floor and ceiling),
 // cut to the same shape as the wall so it fills it edge to edge.
-function roomSVG(room, bare) {
+function roomSVG(room, bare, wall = 'front') {
   let s = bare
     ? `<svg viewBox="0 -32 400 232" role="img" aria-label="${room.title}"><rect y="-32" width="400" height="232" fill="${room.wall}"/>`
     : `<svg viewBox="0 0 400 240" role="img" aria-label="${room.title}">` +
@@ -47,9 +57,10 @@ function roomSVG(room, bare) {
       `<rect width="400" height="16" fill="${K}"/>` +
       `<rect y="200" width="400" height="40" fill="${CRM}"/>` +
       `<line x1="0" y1="200" x2="400" y2="200" stroke="${K}" stroke-width="3"/>`;
-  room.items.forEach(([type, x, name, , image], i) => {
-    const click = name ? ` class="item" tabindex="0" role="button" aria-label="${name}"` : '';
-    s += `<g data-i="${i}"${click}>${image ? framed(x, image) : (FURN[type] || (() => ''))(x)}</g>`; // an unknown drawing name is skipped, not a crash
+  room.items.forEach((o, i) => {
+    if ((o.wall || 'front') !== wall) return;
+    const click = o.name ? ` class="item" tabindex="0" role="button" aria-label="${o.name}"` : '';
+    s += `<g data-i="${i}"${click}${o.dy ? ` transform="translate(0 ${o.dy})"` : ''}>${drawItem(o)}</g>`;
   });
   return s + '</svg>';
 }
