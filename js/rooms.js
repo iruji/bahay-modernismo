@@ -171,7 +171,18 @@ const ROOMS = [
     ],
   },
 ];
-
+ {
+     id: 'teenager',
+     title: 'boomers bedroom',
+     exhibit: true,                  
+     wall: 'cream',              
+     plan: [1, 1, 1, 1],          
+     description: 'room of boomers during the 1980s',
+     objects: [
+       { draw: 'window', x: 40 },                                                
+       { draw: 'cabinet', x: 150, name: 'Wooden shelf', story: 'Its story.' },
+     ],
+   },
 /* ============================================================
    ⛔ STOP: nothing to edit below this line.
    This part gets the list above ready for the pages and the tour.
