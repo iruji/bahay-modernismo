@@ -92,7 +92,7 @@ const ROOMS = [
       { draw: 'table', x: 90, dy: 1, name: 'Entry table', story: TODO },
       { draw: 'lamp', x: 188, dy: -3, name: 'Lamp', story: TODO },
       { draw: 'door', wall: 'back', x: 175, name: 'Yellow front door', story: TODO },
-      { img: 'images/deco/entrance-13-9mb-mx1mkpxb.jpg', x: 241, y: -28, w: 120, h: 223.5, name: 'entrance infographic', story: TODO },
+      { img: 'images/deco/entrance-13-9mb-mx1mkpxb.jpg', x: 235, y: -24, w: 116, h: 216.1, name: 'About the Museum', story: TODO },
     ],
   },
   {
@@ -150,7 +150,7 @@ const ROOMS = [
       { draw: 'counter', x: 20, name: 'Kitchen counter', story: TODO },
       { draw: 'stove', x: 105, name: 'Stove', story: TODO },
       { draw: 'fridge', x: 300, name: 'Refrigerator', story: TODO },
-      { draw: 'panel', panel: 'images/panel-kitchen.jpg', wall: 'back', x: 20, name: 'The Kitchen as a Technopolitical Space', story: 'Museum panel. Tap to read it in full.' },
+      { draw: 'panel', panel: 'images/panel-kitchen.jpg', wall: 'back', x: 16, dy: 1, name: 'The Kitchen as a Technopolitical Space', story: 'Museum panel. Tap to read it in full.' },
       { draw: 'chair', wall: 'back', x: 165, name: 'Dining chair', story: TODO },
       { draw: 'table', wall: 'back', x: 200, name: 'Dining table', story: TODO },
       { draw: 'chair', wall: 'back', x: 275, name: 'Dining chair', story: TODO },
