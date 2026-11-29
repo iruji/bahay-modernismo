@@ -188,7 +188,7 @@ const ROOMS = [
     id: 'boomer-s-room',
     floor: 'house',
     title: 'Boomer\'s Room',
-    home: false,
+    home: true,
     exhibit: true,
     wall: 'sunny',
     color: '#35B8AB',
