@@ -127,11 +127,12 @@ const ROOMS = [
     plan: [4, 1, 1, 1],
     description: 'Placeholder. Describe the entertainment room.',
     objects: [
-      { draw: 'tv', x: 30, name: 'Vintage television', story: TODO },
-      { draw: 'cdplayer', x: 105, name: 'CD player', story: TODO },
-      { draw: 'sofa', x: 170, name: 'Red leather armchair', story: TODO },
-      { draw: 'lamp', x: 275, name: 'Lamp', story: TODO },
-      { draw: 'cabinet', x: 300, name: 'Stereo console', story: TODO },
+      { draw: 'tv', x: 3, dy: 1, name: 'Vintage television', story: TODO },
+      { draw: 'cdplayer', x: 78, name: 'CD player', story: TODO },
+      { draw: 'sofa', x: 148, dy: 1, name: 'Red leather armchair', story: TODO },
+      { draw: 'lamp', x: 251, name: 'Lamp', story: TODO },
+      { draw: 'cabinet', x: 280, name: 'Stereo console', story: TODO },
+      { img: 'images/deco/entertainment-room-1-94mb-mx1newzp.jpg', x: 7, y: -14, w: 144, h: 57.4 },
     ],
   },
   {
