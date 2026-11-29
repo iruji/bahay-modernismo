@@ -113,7 +113,7 @@ const ROOMS = [
       { draw: 'tv', x: 240, name: 'Vintage television', story: TODO },
       { draw: 'panel', x: 318, name: 'Abstract folding screen', story: TODO },
       { draw: 'lamp', x: 146, name: 'Arc floor lamp', story: TODO },
-      { img: 'images/deco/living-room-881kb-mx1mwee4.jpg', wall: 'back', x: 11, y: 49, w: 65, h: 33.4, name: 'Broadcasting Modernity', story: 'Click to view in full.' },
+      { img: 'images/deco/living-room-881kb-mx1mwee4.jpg', wall: 'back', x: 3, y: 35, w: 183, h: 94, name: 'Broadcasting Modernity', story: 'Click to view in full.' },
     ],
   },
   {
