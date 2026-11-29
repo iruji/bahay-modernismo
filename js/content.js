@@ -37,9 +37,8 @@ const SITE = {
 
 SITE.guidelines = [
   'Walk-in visitors are welcome; reservations are recommended for groups of 10 or more.',
-  'Photography without flash is allowed unless a gallery is marked otherwise.',
-  'Please keep a safe distance from artworks and do not touch the displays.',
-  'Follow the numbered gallery sequence for the recommended walkthrough.',
+  'Photography is allowed unless a gallery is marked otherwise.',
+  'Please keep a safe distance from artworks and do not touch the displays if marked.',
 ];
 
 /* ------------------------------------------------------------
