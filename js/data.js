@@ -173,6 +173,30 @@ const ROOMS = [
     ],
   },
   {
+    id: 'teenager-s-room',
+    floor: 'house',
+    title: 'Teenager\'s Room',
+    home: true,
+    exhibit: true,
+    wall: 'mint',
+    color: '#F26B83',
+    description: 'teens',
+    objects: [
+    ],
+  },
+  {
+    id: 'boomer-s-room',
+    floor: 'house',
+    title: 'Boomer\'s Room',
+    home: false,
+    exhibit: true,
+    wall: 'sunny',
+    color: '#35B8AB',
+    description: 'Describe the room.',
+    objects: [
+    ],
+  },
+  {
     id: 'garage',
     floor: 'house',
     title: 'Garage',
@@ -200,6 +224,8 @@ const CONNECTIONS = [
   ['entertainment', 'right', 'kitchen', 'left'],
   ['kitchen', 'right', 'bedroom', 'left'],
   ['bedroom', 'right', 'garage', 'left'],
+  ['garage', 'back', 'teenager-s-room', 'front'],
+  ['teenager-s-room', 'right', 'boomer-s-room', 'left'],
 ];
 const EXITS = { entrance: [{ wall: 'left', label: 'Leave the tour' }], garage: [{ wall: 'right', label: 'Exit the museum' }] };  // doors out of the tour
 //@@DATA-END
