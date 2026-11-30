@@ -93,6 +93,7 @@ const ROOMS = [
       { draw: 'lamp', x: 188, dy: -3, name: 'Lamp', story: TODO },
       { draw: 'door', wall: 'back', x: 175, name: 'Yellow front door', story: TODO },
       { img: 'images/deco/entrance-13-9mb-mx2l8hve.jpg', x: 215, y: -25, w: 115, h: 214.2, name: 'About the Museum', story: TODO },
+      { img: 'images/deco/optional-entrance1-2mb-mx2v5553.png', x: 11, y: -17, w: 76, h: 50.7, name: 'Bahay Modernismo Logo', story: TODO },
     ],
   },
   {
@@ -155,6 +156,7 @@ const ROOMS = [
       { draw: 'chair', wall: 'back', x: 165, name: 'Dining chair', story: TODO },
       { draw: 'table', wall: 'back', x: 200, name: 'Dining table', story: TODO },
       { draw: 'chair', wall: 'back', x: 275, name: 'Dining chair', story: TODO },
+      { img: 'images/deco/dscf8854-mx2v3ktn.jpg', x: 16, y: 9, w: 105, h: 70, name: 'Kitchen Cabinets', story: 'Contains replicas of products during the time. Can be interacted with when you visit the museum in person' },
     ],
   },
   {
