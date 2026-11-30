@@ -278,7 +278,7 @@ const ROOMS = [
       { draw: 'mannequin', wall: 'left', x: 20 },
       { draw: 'lamp', x: 126, dy: -1 },
       { draw: 'nightstand', wall: 'left', x: 71 },
-      { img: 'images/deco/teen-s-room-3-mx3kz4ln.jpg', wall: 'left', x: 127, y: -1, w: 247, h: 164.7, name: 'Teenager\'s Room', story: TODO },
+      { img: 'images/deco/teen-s-room-3-mx3kz4ln.jpg', wall: 'left', x: 127, y: -1, w: 247, h: 164.7, name: 'Teenager\'s Furniture', story: TODO },
       { draw: 'tub', x: 58 },
     ],
   },
@@ -309,7 +309,7 @@ const ROOMS = [
       { draw: 'plant', wall: 'left', x: 295, dy: -28 },
       { draw: 'table', wall: 'left', x: 61 },
       { draw: 'table', wall: 'left', x: 271, dy: -1 },
-      { img: 'images/deco/boomer-s-room-2-mx3lul6r.jpg', wall: 'right', x: 114, y: 19, w: 159, h: 106, name: 'Boomer\'s Room', story: TODO },
+      { img: 'images/deco/boomer-s-room-2-mx3lul6r.jpg', wall: 'right', x: 114, y: 19, w: 159, h: 106, name: 'Boomer\'s Toys & Furniture', story: TODO },
     ],
   },
   {
