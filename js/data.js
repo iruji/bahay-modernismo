@@ -154,7 +154,7 @@ const ROOMS = [
     wall: 'cream',
     color: '#F26B83',
     plan: [3, 2, 2, 1],
-    description: 'Placeholder. Describe the kitchen, the dining area and their postwar appliances.',
+    description: 'The modern kitchen became more than a place for preparing meals, but a symbol of postwar modernity and the change in domestic life. The kitchen and dining area is catered towards women, with the color schemes and decorations in the kitchen.',
     objects: [
       { draw: 'window', x: 320, dy: 1 },
       { draw: 'window', x: 236, dy: 1 },
@@ -178,7 +178,7 @@ const ROOMS = [
     wall: 'cream',
     color: '#35B8AB',
     plan: [1, 2, 2, 1],
-    description: 'Placeholder. Describe the bedroom.',
+    description: 'The bedroom reflects the traditional domestic ideals of the 1950s, when women were largely expected to fulfill the roles of wives, mothers, and homemakers. However, beneath these expectations, changing social attitudes and the growing feminist movement challenged conventional gender roles, marking the beginning of women\'s pursuit of greater independence and opportunities.',
     objects: [
       { draw: 'window', x: 40 },
       { draw: 'bed', x: 10, dy: -2, name: 'Bed', story: TODO },
@@ -202,7 +202,7 @@ const ROOMS = [
     exhibit: true,
     wall: 'mint',
     color: '#F26B83',
-    description: 'teens',
+    description: 'With the emergence of rock-and-roll, cinema, television, and modern architecture, Filipino style and form of expression has changed. This reflects the continuous fascination of Filipinos with forming new forms of self-expression.',
     objects: [
       { draw: 'bed', x: 224, dy: 105 },
       { draw: 'bed', wall: 'back', x: 4, dy: 1 },
@@ -219,7 +219,7 @@ const ROOMS = [
     exhibit: true,
     wall: 'sunny',
     color: '#35B8AB',
-    description: 'Describe the room.',
+    description: 'The bedroom reflects the postwar baby boom of the 1950s, when children became symbols of national renewal, progress, and a brighter future. With childhood at the center of emerging design and consumer culture, homes increasingly incorporated child-friendly spaces, colorful furnishings, and toys that encouraged play, creativity, and development.',
     objects: [
       { draw: 'bed', wall: 'back', x: 20 },
       { img: 'images/deco/copy-of-29-the-boomer-child-3795-x-2830mm-copy-mx2lhbfk.jpg', wall: 'back', x: 166, y: 36, w: 201, h: 150.4, name: 'The Boomer Child', story: TODO },
