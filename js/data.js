@@ -149,7 +149,7 @@ const ROOMS = [
     title: 'Entertainment Room',
     home: true,
     exhibit: true,
-    wall: 'mint',
+    wall: 'blush',
     color: '#F5C32C',
     plan: [4, 1, 1, 1],
     description: 'The entertainment room reflects the post-war optimism of the 1950s, when Filipinos embraced new forms of leisure and entertainment through radio, rock-and-roll, cinema, and the newly introduced television. Its atmosphere captures a period of renewed prosperity and modern living, when the home became a space for relaxation, social gatherings, and cultural expression.',
@@ -255,7 +255,7 @@ const ROOMS = [
     title: 'Teenager\'s Room',
     home: true,
     exhibit: true,
-    wall: 'mint',
+    wall: 'blush',
     color: '#F26B83',
     description: 'With the emergence of rock-and-roll, cinema, television, and modern architecture, Filipino style and form of expression has changed. This reflects the continuous fascination of Filipinos with forming new forms of self-expression.',
     objects: [
