@@ -92,7 +92,7 @@ const ROOMS = [
       { draw: 'table', x: 90, dy: 1, name: 'Entry table', story: TODO },
       { draw: 'lamp', x: 188, dy: -3, name: 'Lamp', story: TODO },
       { draw: 'door', wall: 'back', x: 175, name: 'Yellow front door', story: TODO },
-      { img: 'images/deco/entrance-13-9mb-mx1mkpxb.jpg', x: 235, y: -24, w: 116, h: 216.1, name: 'About the Museum', story: TODO },
+      { img: 'images/deco/entrance-13-9mb-mx2l8hve.jpg', x: 215, y: -25, w: 115, h: 214.2, name: 'About the Museum', story: TODO },
     ],
   },
   {
@@ -113,7 +113,7 @@ const ROOMS = [
       { draw: 'tv', x: 240, name: 'Vintage television', story: TODO },
       { draw: 'panel', x: 318, name: 'Abstract folding screen', story: TODO },
       { draw: 'lamp', x: 146, name: 'Arc floor lamp', story: TODO },
-      { img: 'images/deco/living-room-881kb-mx1mwee4.jpg', wall: 'back', x: 3, y: 35, w: 183, h: 94, name: 'Broadcasting Modernity', story: 'Click to view in full.' },
+      { img: 'images/deco/living-room-881kb-mx2lchmw.jpg', wall: 'back', x: 7, y: 35, w: 200, h: 102.7, name: 'Broadcasting Modernity', story: TODO },
     ],
   },
   {
@@ -132,8 +132,7 @@ const ROOMS = [
       { draw: 'sofa', x: 148, dy: 1, name: 'Red leather armchair', story: TODO },
       { draw: 'lamp', x: 251, name: 'Lamp', story: TODO },
       { draw: 'cabinet', x: 280, name: 'Stereo console', story: TODO },
-      { img: 'images/deco/entertainment-1-mx1umw6u.jpg', x: 32, y: 20, w: 60, h: 90 },
-      { img: 'images/deco/entertainment-room-1-94mb-mx1un557.jpg', x: 130, y: 26, w: 145, h: 57.8, name: 'coca cola infographic', story: TODO },
+      { img: 'images/deco/entertainment-room-1-94mb-mx2ld41d.jpg', wall: 'back', x: 44, y: 36, w: 291, h: 115.9, name: 'Entertainment room infographic', story: TODO },
     ],
   },
   {
@@ -151,7 +150,7 @@ const ROOMS = [
       { draw: 'counter', x: 20, name: 'Kitchen counter', story: TODO },
       { draw: 'stove', x: 105, name: 'Stove', story: TODO },
       { draw: 'fridge', x: 300, name: 'Refrigerator', story: TODO },
-      { draw: 'panel', panel: 'images/panel-kitchen.jpg', wall: 'back', x: 16, dy: 1, name: 'The Kitchen as a Technopolitical Space', story: 'Museum panel. Tap to read it in full.' },
+      { draw: 'panel', panel: 'images/panel-kitchen.jpg', wall: 'back', x: 18, dy: 3, name: 'The Kitchen as a Technopolitical Space', story: 'Museum panel. Tap to read it in full.' },
       { draw: 'chair', wall: 'back', x: 165, name: 'Dining chair', story: TODO },
       { draw: 'table', wall: 'back', x: 200, name: 'Dining table', story: TODO },
       { draw: 'chair', wall: 'back', x: 275, name: 'Dining chair', story: TODO },
@@ -189,7 +188,8 @@ const ROOMS = [
       { draw: 'bed', x: 224, dy: 105 },
       { draw: 'bed', wall: 'back', x: 4, dy: 1 },
       { draw: 'lamp', wall: 'back', x: 4 },
-      { draw: 'shelf', wall: 'back', x: 166, dy: -3 },
+      { draw: 'shelf', wall: 'back', x: 141, dy: -4 },
+      { img: 'images/deco/copy-of-30-from-greasers-to-jeprox-3795-x-2830mm-mx2lija0.jpg', wall: 'back', x: 221, y: 34, w: 170, h: 127.2, name: 'Greasers to Jeprox', story: TODO },
     ],
   },
   {
@@ -203,6 +203,7 @@ const ROOMS = [
     description: 'Describe the room.',
     objects: [
       { draw: 'bed', wall: 'back', x: 20 },
+      { img: 'images/deco/copy-of-29-the-boomer-child-3795-x-2830mm-copy-mx2lhbfk.jpg', wall: 'back', x: 166, y: 36, w: 201, h: 150.4, name: 'The Boomer Child', story: TODO },
     ],
   },
   {
