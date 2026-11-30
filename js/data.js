@@ -93,7 +93,6 @@ const ROOMS = [
       { draw: 'lamp', x: 188, dy: -3, name: 'Lamp', story: TODO },
       { draw: 'door', wall: 'back', x: 175, name: 'Yellow front door', story: TODO },
       { img: 'images/deco/entrance-13-9mb-mx2l8hve.jpg', x: 215, y: -25, w: 115, h: 214.2, name: 'About the Museum', story: TODO },
-      { img: 'images/deco/optional-entrance1-2mb-mx2v5553.png', x: 11, y: -17, w: 76, h: 50.7 },
     ],
   },
   {
@@ -105,16 +104,16 @@ const ROOMS = [
     wall: 'mint',
     color: '#35B8AB',
     plan: [2, 1, 2, 1],
-    description: 'The television transformed the Filipino living room into a space for family entertainment. Families gathered around the television sets and became part of their everyday lives.',
+    description: 'Placeholder. Add what visitors should know about this object.',
     objects: [
       { draw: 'window', x: 100 },
       { draw: 'sofa', x: 5, name: 'Black leather sofa', story: TODO },
       { draw: 'chair', x: 108, name: 'Black leather lounge chairs', story: TODO },
-      { draw: 'table', x: 160, name: 'Glass-top coffee table', story: TODO },
-      { draw: 'tv', x: 240, name: 'Vintage television', story: 'Testing 1 2 3' },
-      { draw: 'panel', x: 318, name: 'Abstract folding screen', story: TODO },
+      { draw: 'table', x: 160 },
+      { draw: 'tv', x: 240, name: 'Vintage television', story: TODO },
+      { draw: 'panel', x: 318 },
       { draw: 'lamp', x: 146, name: 'Arc floor lamp', story: TODO },
-      { img: 'images/deco/living-room-881kb-mx2lchmw.jpg', wall: 'back', x: 7, y: 35, w: 200, h: 102.7, name: 'Broadcasting Modernity', story: 'The television transformed the Filipino living room into a space for family entertainment. Families gathered around the television sets and became part of their everyday lives.' },
+      { img: 'images/deco/living-room-881kb-mx2lchmw.jpg', wall: 'back', x: 7, y: 35, w: 200, h: 102.7, name: 'Broadcasting Modernity', story: TODO },
     ],
   },
   {
@@ -133,8 +132,7 @@ const ROOMS = [
       { draw: 'sofa', x: 148, dy: 1, name: 'Red leather armchair', story: TODO },
       { draw: 'lamp', x: 251, name: 'Lamp', story: TODO },
       { draw: 'cabinet', x: 280, name: 'Stereo console', story: TODO },
-      { img: 'images/deco/entertainment-room-1-94mb-mx2ld41d.jpg', x: 5, y: -6, w: 150, h: 59.8, name: 'Entertainment room infographic', story: TODO },
-      { img: 'images/deco/copy-of-16-glamour-groove-and-the-flicker-of-desire-2690x2800mm-mx2l6wbx.jpg', wall: 'back', x: 178, y: 36, w: 144, h: 149.8, name: 'Groove and Flicker', story: TODO },
+      { img: 'images/deco/entertainment-room-1-94mb-mx2ld41d.jpg', wall: 'back', x: 44, y: 36, w: 291, h: 115.9, name: 'Entertainment room infographic', story: TODO },
     ],
   },
   {
@@ -156,7 +154,6 @@ const ROOMS = [
       { draw: 'chair', wall: 'back', x: 165, name: 'Dining chair', story: TODO },
       { draw: 'table', wall: 'back', x: 200, name: 'Dining table', story: TODO },
       { draw: 'chair', wall: 'back', x: 275, name: 'Dining chair', story: TODO },
-      { img: 'images/deco/dscf8854-mx2v3ktn.jpg', x: 16, y: 9, w: 105, h: 70, name: 'Kitchen Cabinets', story: 'Contains replicas of products during the time. Can be interacted with when you visit the museum in person' },
     ],
   },
   {
@@ -171,12 +168,11 @@ const ROOMS = [
     description: 'Placeholder. Describe the bedroom.',
     objects: [
       { draw: 'window', x: 40 },
-      { draw: 'bed', x: 10, dy: -2, name: 'Bed', story: TODO },
-      { draw: 'nightstand', x: 148, dy: -2, name: 'Bedside table', story: TODO },
-      { draw: 'lamp', x: 189, name: 'Bedside lamp', story: TODO },
-      { draw: 'mannequin', x: 224, dy: -2, name: 'Dress on mannequin', story: TODO },
-      { draw: 'sewing', x: 275, dy: -1, name: 'Sewing machine', story: TODO },
-      { img: 'images/deco/copy-of-32-postwar-suburban-divas-2610x2830-1-mx2rtl4j.jpg', x: 263, y: -12, w: 122, h: 132.2, name: 'Postwar Suburban Divas', story: TODO },
+      { draw: 'bed', x: 40, name: 'Bed', story: TODO },
+      { draw: 'nightstand', x: 175, name: 'Bedside table', story: TODO },
+      { draw: 'lamp', x: 216, name: 'Bedside lamp', story: TODO },
+      { draw: 'mannequin', x: 245, name: 'Dress on mannequin', story: TODO },
+      { draw: 'sewing', x: 310, name: 'Sewing machine', story: TODO },
     ],
   },
   {
@@ -192,8 +188,8 @@ const ROOMS = [
       { draw: 'bed', x: 224, dy: 105 },
       { draw: 'bed', wall: 'back', x: 4, dy: 1 },
       { draw: 'lamp', wall: 'back', x: 4 },
-      { draw: 'shelf', wall: 'back', x: 141, dy: -4 },
-      { img: 'images/deco/copy-of-30-from-greasers-to-jeprox-3795-x-2830mm-mx2lija0.jpg', wall: 'back', x: 221, y: 34, w: 170, h: 127.2, name: 'Greasers to Jeprox', story: TODO },
+      { draw: 'shelf', wall: 'back', x: 150, dy: -4 },
+      { img: 'images/deco/copy-of-16-glamour-groove-and-the-flicker-of-desire-2690x2800mm-mx2l6wbx.jpg', wall: 'back', x: 246, y: 34, w: 142, h: 147.7, name: 'glamour and groove', story: TODO },
     ],
   },
   {
@@ -207,7 +203,6 @@ const ROOMS = [
     description: 'Describe the room.',
     objects: [
       { draw: 'bed', wall: 'back', x: 20 },
-      { img: 'images/deco/copy-of-29-the-boomer-child-3795-x-2830mm-copy-mx2lhbfk.jpg', wall: 'back', x: 166, y: 36, w: 201, h: 150.4, name: 'The Boomer Child', story: TODO },
     ],
   },
   {
