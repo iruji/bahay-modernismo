@@ -130,7 +130,7 @@ const ROOMS = [
     wall: 'mint',
     color: '#F5C32C',
     plan: [4, 1, 1, 1],
-    description: 'Placeholder. Describe the entertainment room.',
+    description: 'The entertainment room reflects the post-war optimism of the 1950s, when Filipinos embraced new forms of leisure and entertainment through radio, rock-and-roll, cinema, and the newly introduced television. Its atmosphere captures a period of renewed prosperity and modern living, when the home became a space for relaxation, social gatherings, and cultural expression.',
     objects: [
       { draw: 'tv', x: 3, dy: 1, name: 'Vintage television', story: TODO },
       { draw: 'cdplayer', x: 78, name: 'CD player', story: TODO },
