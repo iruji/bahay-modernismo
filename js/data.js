@@ -132,7 +132,8 @@ const ROOMS = [
       { draw: 'sofa', x: 148, dy: 1, name: 'Red leather armchair', story: TODO },
       { draw: 'lamp', x: 251, name: 'Lamp', story: TODO },
       { draw: 'cabinet', x: 280, name: 'Stereo console', story: TODO },
-      { img: 'images/deco/entertainment-room-1-94mb-mx2ld41d.jpg', wall: 'back', x: 44, y: 36, w: 291, h: 115.9, name: 'Entertainment room infographic', story: TODO },
+      { img: 'images/deco/entertainment-room-1-94mb-mx2ld41d.jpg', x: 5, y: -6, w: 150, h: 59.8, name: 'Entertainment room infographic', story: TODO },
+      { img: 'images/deco/copy-of-16-glamour-groove-and-the-flicker-of-desire-2690x2800mm-mx2l6wbx.jpg', wall: 'back', x: 178, y: 36, w: 144, h: 149.8, name: 'Groove and Flicker', story: TODO },
     ],
   },
   {
@@ -168,11 +169,12 @@ const ROOMS = [
     description: 'Placeholder. Describe the bedroom.',
     objects: [
       { draw: 'window', x: 40 },
-      { draw: 'bed', x: 40, name: 'Bed', story: TODO },
-      { draw: 'nightstand', x: 175, name: 'Bedside table', story: TODO },
-      { draw: 'lamp', x: 216, name: 'Bedside lamp', story: TODO },
-      { draw: 'mannequin', x: 245, name: 'Dress on mannequin', story: TODO },
-      { draw: 'sewing', x: 310, name: 'Sewing machine', story: TODO },
+      { draw: 'bed', x: 10, dy: -2, name: 'Bed', story: TODO },
+      { draw: 'nightstand', x: 148, dy: -2, name: 'Bedside table', story: TODO },
+      { draw: 'lamp', x: 189, name: 'Bedside lamp', story: TODO },
+      { draw: 'mannequin', x: 224, dy: -2, name: 'Dress on mannequin', story: TODO },
+      { draw: 'sewing', x: 275, dy: -1, name: 'Sewing machine', story: TODO },
+      { img: 'images/deco/copy-of-32-postwar-suburban-divas-2610x2830-1-mx2rtl4j.jpg', x: 263, y: -12, w: 122, h: 132.2, name: 'Postwar Suburban Divas', story: TODO },
     ],
   },
   {
