@@ -93,7 +93,7 @@ const ROOMS = [
       { draw: 'lamp', x: 188, dy: -3, name: 'Lamp', story: TODO },
       { draw: 'door', wall: 'back', x: 175, name: 'Yellow front door', story: TODO },
       { img: 'images/deco/entrance-13-9mb-mx2l8hve.jpg', x: 215, y: -25, w: 115, h: 214.2, name: 'About the Museum', story: TODO },
-      { img: 'images/deco/optional-entrance1-2mb-mx2v5553.png', x: 11, y: -17, w: 76, h: 50.7, name: 'Bahay Modernismo Logo', story: TODO },
+      { img: 'images/deco/optional-entrance1-2mb-mx2v5553.png', x: 11, y: -17, w: 76, h: 50.7 },
     ],
   },
   {
@@ -114,7 +114,7 @@ const ROOMS = [
       { draw: 'tv', x: 240, name: 'Vintage television', story: TODO },
       { draw: 'panel', x: 318, name: 'Abstract folding screen', story: TODO },
       { draw: 'lamp', x: 146, name: 'Arc floor lamp', story: TODO },
-      { img: 'images/deco/living-room-881kb-mx2lchmw.jpg', wall: 'back', x: 7, y: 35, w: 200, h: 102.7, name: 'Broadcasting Modernity', story: TODO },
+      { img: 'images/deco/living-room-881kb-mx2lchmw.jpg', wall: 'back', x: 7, y: 35, w: 200, h: 102.7, name: 'Broadcasting Modernity', story: 'The television transformed the Filipino living room into a space for family entertainment. Families gathered around the television sets and became part of their everyday lives.' },
     ],
   },
   {
