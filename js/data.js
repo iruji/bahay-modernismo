@@ -233,7 +233,6 @@ const ROOMS = [
       { draw: 'window', wall: 'back', x: 163, dy: -2 },
       { draw: 'window', wall: 'back', x: 290, dy: -1 },
       { draw: 'window', wall: 'back', x: 34, dy: -2 },
-      { draw: 'sofa', wall: 'back', x: 217, dy: -2 },
       { draw: 'window', wall: 'right', x: 41, dy: 52 },
       { draw: 'window', wall: 'right', x: 41, dy: -9 },
       { draw: 'window', wall: 'right', x: 291, dy: -10 },
@@ -247,6 +246,8 @@ const ROOMS = [
       { draw: 'table', wall: 'left', x: 70 },
       { draw: 'sewing', wall: 'left', x: 288 },
       { draw: 'lamp', wall: 'left', x: 358, dy: -1 },
+      { draw: 'vanity', wall: 'back', x: 227, dy: 1 },
+      { draw: 'bill', wall: 'left', x: 41, dy: -55 },
     ],
   },
   {
