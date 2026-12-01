@@ -109,17 +109,40 @@ const NAMES = Object.fromEntries(Object.entries(WALLS).map(([k, v]) => [v, k]));
 const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'room';
 
 let W, CONN, EX, PICS = {}, cur = 0, wall = 'front', sel = -1;
+let BASE = null; // the published js/data.js these rooms were loaded from (used to stop one person overwriting another)
 
 /* ---------- starting point and draft ---------- */
 function fresh() {
   W = clone(ROOMS).map((r) => { delete r.objects; delete r.description; delete r.floorLevel; return r; });
   CONN = clone(CONNECTIONS); EX = clone(EXITS); PICS = {};
 }
-function init() {
+/* ---------- stop two people overwriting each other ----------
+   BASE is the text of the published js/data.js that this editor started from. Publishing is refused if the
+   website has a different data.js by then (somebody else published in the meantime). */
+const norm = (t) => String(t).replace(/\r\n/g, '\n');
+async function loadBase() {
+  try {
+    const r = await fetch('js/data.js'); // same cached copy the page itself used, so it matches the rooms loaded above
+    if (!r.ok) throw new Error('no data.js');
+    BASE = norm(await r.text());
+    const f = await fetch('js/data.js', { cache: 'no-store' }); // the newest copy
+    if (f.ok && norm(await f.text()) !== BASE) alert('A newer version of the website has been published since this page loaded.\n\nPress Ctrl+Shift+R to reload the editor so you start from the latest rooms. If you carry on, Publish will be blocked to protect the newer work.');
+  } catch (e) { BASE = null; } // opened from a local file: cannot check
+}
+async function init() {
   fresh();
+  await loadBase();
   let d = null;
   try { d = JSON.parse(localStorage.getItem('bm-draft')); } catch (e) {}
-  if (d && d.rooms && confirm(`You have unsaved changes from ${new Date(d.t).toLocaleString()}.\n\nOK = keep working on them\nCancel = start again from the published version`)) {
+  let keep = false;
+  if (d && d.rooms) {
+    const old = BASE !== null && d.base !== BASE; // the draft was started from a different published version
+    keep = old
+      ? !confirm(`You have a saved draft from ${new Date(d.t).toLocaleString()}, but the website has changed since you started it.\n\nOK = throw the draft away and start from the published version (recommended)\nCancel = keep the old draft (Publish will be blocked until you start again)`)
+      : confirm(`You have unsaved changes from ${new Date(d.t).toLocaleString()}.\n\nOK = keep working on them\nCancel = start again from the published version`);
+    if (keep && old) BASE = d.base || '(unknown version)';
+  }
+  if (keep) {
     W = d.rooms; CONN = d.conn; EX = d.exits; PICS = d.pics || {};
   } else { try { localStorage.removeItem('bm-draft'); } catch (e) {} }
   cur = 0; renderAll();
@@ -127,7 +150,7 @@ function init() {
 let tm;
 function saveNow() {
   clearTimeout(tm);
-  try { localStorage.setItem('bm-draft', JSON.stringify({ rooms: W, conn: CONN, exits: EX, pics: PICS, t: Date.now() })); $('#saved').textContent = 'Draft saved in this browser'; }
+  try { localStorage.setItem('bm-draft', JSON.stringify({ rooms: W, conn: CONN, exits: EX, pics: PICS, t: Date.now(), base: BASE })); $('#saved').textContent = 'Draft saved in this browser'; }
   catch (e) { $('#saved').textContent = 'Could not keep a draft in this browser (the pictures are large). Publish or download your update soon so nothing is lost.'; }
 }
 const save = () => { clearTimeout(tm); tm = setTimeout(saveNow, 300); };
@@ -441,6 +464,16 @@ async function publish() {
   $('#pub-go').disabled = true; say('Publishing… please wait.');
   try {
     saveNow();
+    if (BASE !== null) { // has somebody else published since this editor opened?
+      const live = await gh(`/contents/js/data.js?ref=${encodeURIComponent(branch)}`, token);
+      if (live.content) {
+        const liveText = norm(new TextDecoder().decode(Uint8Array.from(atob(live.content.replace(/\s/g, '')), (ch) => ch.charCodeAt(0))));
+        if (liveText !== BASE) {
+          say('Stopped, nothing was published. Someone else published changes after you opened the editor, and publishing now would erase their work. Click “Download update” if you want a copy of your changes, then close this editor, reload it with Ctrl+Shift+R, and redo your changes.', 'bad');
+          $('#pub-go').disabled = false; return;
+        }
+      }
+    }
     const files = [{ path: 'js/data.js', content: toBase64(buildData()) }, ...usedPics().map((p) => ({ path: p, content: PICS[p].split(',')[1] }))];
     const ref = await gh(`/git/ref/heads/${branch}`, token);
     const base = await gh(`/git/commits/${ref.object.sha}`, token);
@@ -449,6 +482,8 @@ async function publish() {
     const t = await gh('/git/trees', token, 'POST', { base_tree: base.tree.sha, tree });
     const c = await gh('/git/commits', token, 'POST', { message: 'Update rooms from the editor', tree: t.sha, parents: [ref.object.sha] });
     await gh(`/git/refs/heads/${branch}`, token, 'PATCH', { sha: c.sha });
+    if (BASE !== null) BASE = norm(buildData()); // this is now the published version
+    saveNow();
     try { if ($('#pub-remember').checked) localStorage.setItem('bm-token', token); else localStorage.removeItem('bm-token'); } catch (e) {}
     say('Published! The live website updates in about a minute or two. Then refresh it (Ctrl+Shift+R) to see the change.', 'ok');
   } catch (e) { say(explain(e), 'bad'); }
