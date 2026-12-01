@@ -16,7 +16,7 @@ const planFor = (f) => { const rs = ROOMS.filter((r) => r.floor === f.id && r.pl
 const article = (r, i) => `<article class="ex${i % 2 ? ' flip' : ''}" id="ex-${r.id}"><div class="ex-pic">${pic(r, `images/${r.id}-1.jpg`)}</div>
   <div class="ex-txt"><p class="eyebrow">${[r.floorLevel, r.number].filter(Boolean).join(' · ')}</p><h2>${r.title}</h2>${r.theme ? `<p><em>${r.theme}</em></p>` : ''}<p>${r.blurb}</p>
     ${r.items.some((o) => o.name) ? `<h3 style="margin-top:14px">In this room</h3>
-    <ul class="objs">${r.items.filter((o) => o.name).slice(0, 4).map((o) => `<li><b>${o.name}</b>${o.story || TODO}</li>`).join('')}</ul>` : ''}
+    <ul class="objs">${r.items.filter((o) => o.name).map((o) => `<li><b>${o.name}</b>${o.story || TODO}</li>`).join('')}</ul>` : ''}
     <p><a href="#tour/${r.id}">Walk through this room</a></p></div></article>`;
 // The rooms come first (the house, then the galleries floor by floor), the floor plans after them.
 const exhibitRooms = () => { let n = 0;

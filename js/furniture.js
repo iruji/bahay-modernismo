@@ -9,6 +9,9 @@ const PAP = '#FFF1DC', CRM = '#FFFFFF', WD = '#8A5A3C', SKY = '#CFE3E8';
 // Small helpers: a rectangle and a circle with the outline
 const R = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${K}" stroke-width="2"/>`;
 const C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${K}" stroke-width="2"/>`;
+const ELL = (x, y, rx, ry, f) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${K}" stroke-width="2"/>`;
+const POLY = (pts, f) => `<polygon points="${pts}" fill="${f}" stroke="${K}" stroke-width="2"/>`;
+const STEEL = '#8E9AA0', DARK = '#4C5C60', GRN = '#A9CFA0';
 
 const FURN = {
   window:    x => R(x, 50, 70, 60, SKY) + R(x + 33, 50, 4, 60, K) + R(x, 77, 70, 4, K),
@@ -35,6 +38,18 @@ const FURN = {
   cdplayer:  x => R(x, 172, 50, 6, WD) + R(x + 4, 178, 5, 22, WD) + R(x + 41, 178, 5, 22, WD) + R(x + 4, 150, 42, 22, K) + C(x + 18, 161, 7, CRM) + R(x + 30, 156, 12, 8, SKY),
   stove:     x => R(x, 150, 50, 50, CRM) + R(x + 5, 168, 40, 26, PAP) + C(x + 14, 159, 4, K) + C(x + 36, 159, 4, K),
   shelf:     x => R(x, 100, 70, 100, WD) + [128, 155, 182].map((y) => R(x + 3, y, 64, 4, '#A5704A')).join('') + R(x + 8, 112, 20, 16, MUS) + R(x + 38, 139, 20, 17, TEAL),
+  // ---- added for the exhibit objects ----
+  cookbook:  x => R(x, 150, 38, 50, RED) + R(x, 150, 7, 50, '#C13F58') + R(x + 12, 160, 20, 22, PAP) + R(x + 16, 170, 12, 8, MUS) + R(x + 18, 166, 8, 4, K),
+  recipe:    x => R(x, 110, 54, 70, CRM) + R(x + 6, 118, 42, 8, MUS) + [134, 143, 152, 161].map((y) => R(x + 6, y, 42, 3, PAP)).join('') + C(x + 27, 108, 4, RED),
+  shrine:    x => R(x, 150, 80, 50, WD) + R(x + 4, 156, 34, 38, '#A5704A') + R(x + 42, 156, 34, 38, '#A5704A') + R(x + 8, 126, 12, 24, CRM) + POLY(`${x + 14},112 ${x + 10},124 ${x + 18},124`, MUS) +
+             R(x + 60, 126, 12, 24, CRM) + POLY(`${x + 66},112 ${x + 62},124 ${x + 70},124`, MUS) + R(x + 28, 106, 24, 44, WD) + R(x + 32, 110, 16, 36, PAP) + R(x + 39, 84, 3, 20, K) + R(x + 33, 90, 15, 3, K),
+  vanity:    x => ELL(x + 35, 108, 27, 36, WD) + ELL(x + 35, 108, 21, 30, SKY) + R(x, 158, 70, 8, WD) + R(x + 5, 166, 60, 34, '#A5704A') + R(x + 5, 182, 60, 2, K) + C(x + 22, 174, 2.5, K) + C(x + 48, 174, 2.5, K) + R(x + 8, 144, 9, 14, TEAL) + R(x + 52, 148, 12, 10, RED),
+  bill:      x => R(x - 4, 100, 88, 52, WD) + R(x, 104, 80, 44, GRN) + R(x + 4, 108, 72, 36, '#C9E3BE') + ELL(x + 40, 126, 12, 15, PAP) + `<text x="${x + 8}" y="121" font-family="Georgia,serif" font-size="11" font-weight="700" fill="${K}">10</text><text x="${x + 56}" y="140" font-family="Georgia,serif" font-size="11" font-weight="700" fill="${K}">10</text>`,
+  typewriter: x => R(x + 14, 134, 34, 34, CRM) + [142, 148, 154].map((y) => R(x + 19, y, 24, 2, PAP)).join('') + R(x - 3, 164, 70, 6, K) + R(x, 168, 64, 32, TEAL) + R(x + 6, 176, 52, 14, K) + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => R(x + 9 + i * 6, 179, 4, 4, CRM) + R(x + 12 + i * 6, 185, 4, 4, CRM)).join(''),
+  vinyl:     x => C(x + 46, 168, 28, K) + C(x + 46, 168, 20, '#2C4A47') + C(x + 46, 168, 9, MUS) + C(x + 46, 168, 2, PAP) + R(x, 140, 58, 60, RED) + C(x + 29, 170, 17, PAP) + POLY(`${x + 29},158 ${x + 33},167 ${x + 42},168 ${x + 35},174 ${x + 37},183 ${x + 29},178 ${x + 21},183 ${x + 23},174 ${x + 16},168 ${x + 25},167`, MUS),
+  projector: x => R(x + 22, 176, 4, 24, K) + R(x + 52, 176, 4, 24, K) + R(x + 16, 197, 16, 3, K) + R(x + 46, 197, 16, 3, K) + R(x + 6, 148, 62, 28, DARK) +
+             C(x + 22, 130, 17, MUS) + C(x + 22, 130, 5, K) + C(x + 54, 130, 17, MUS) + C(x + 54, 130, 5, K) + R(x + 68, 156, 12, 12, K) + R(x + 80, 153, 5, 18, SKY) + R(x + 12, 154, 10, 6, MUS),
+  'marston-mat': x => R(x, 56, 92, 144, STEEL) + Array.from({ length: 12 }, (_, r) => Array.from({ length: r % 2 ? 5 : 6 }, (_, c) => ELL(x + (r % 2 ? 17.5 : 10) + c * 14.5, 66 + r * 11.5, 4, 3, DARK)).join('')).join('') + R(x, 56, 92, 4, K),
 };
 
 // A wall panel that shows a real image (see poster() in content.js): a cream frame with the picture inside
