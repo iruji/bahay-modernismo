@@ -154,6 +154,7 @@ const ROOMS = [
       { draw: 'chair', wall: 'back', x: 165, name: 'Dining chair', story: TODO },
       { draw: 'table', wall: 'back', x: 200, name: 'Dining table', story: TODO },
       { draw: 'chair', wall: 'back', x: 275, name: 'Dining chair', story: TODO },
+      { draw: 'cookbook', x: 21, dy: -51, name: 'Cookbook', story: 'A flippable cookbook that contains recipes from the time. Can be interacted with in the physical museum.' },
     ],
   },
   {
@@ -214,7 +215,7 @@ const ROOMS = [
     wall: 'blush',
     color: '#F5C32C',
     plan: [1, 3, 4, 1],
-    description: 'Placeholder. Describe the garage.',
+    description: 'A step into the modernism architecture and the rise of new car models.',
     objects: [
       { draw: 'car', x: 60, name: 'Red Ford car', story: TODO },
       { draw: 'shelf', x: 290, name: 'Wooden shelf', story: TODO },
