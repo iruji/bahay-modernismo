@@ -35,7 +35,7 @@ a { color: var(--red); }
 .topbar { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px max(16px, calc((100% - var(--max)) / 2));
   background: var(--ink); color: var(--white); font-size: .85rem; }
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-  padding: 10px max(16px, calc((100% - var(--max)) / 2)); background: var(--white); border-bottom: 3px double var(--ink); }
+  padding: 10px max(16px, calc((100% - var(--max)) / 2)); background: #FFFAE8; border-bottom: 3px double var(--ink); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .brand img { display: block; height: 72px; width: auto; }
 .brand span { font: 1.35rem/1.05 'Abril Fatface', Georgia, serif; color: var(--red); max-width: 10em; text-wrap: balance; }
