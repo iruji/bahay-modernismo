@@ -107,10 +107,10 @@ const ROOMS = [
     description: 'The television transformed the Filipino living room into a space for family entertainment. Families gathered around the television sets and became part of their everyday lives.',
     objects: [
       { draw: 'window', x: 100 },
-      { draw: 'sofa', x: 5, name: 'Black leather sofa', story: TODO },
+      { draw: 'sofa', x: 5, name: 'Starburst Furniture', story: 'The rise of the space age in the 1950s, starburst design in furniture.' },
       { draw: 'chair', x: 108, name: 'Black leather lounge chairs', story: TODO },
       { draw: 'table', x: 160 },
-      { draw: 'tv', x: 240, name: 'Vintage television', story: TODO },
+      { draw: 'tv', x: 240, name: 'Remake TV', story: 'An inspired remake of the television before with videos playing from the 1950s.' },
       { draw: 'panel', x: 318 },
       { draw: 'lamp', x: 146, name: 'Arc floor lamp', story: TODO },
       { img: 'images/deco/living-room-881kb-mx2lchmw.jpg', wall: 'back', x: 7, y: 35, w: 200, h: 102.7, name: 'Broadcasting Modernity', story: TODO },
