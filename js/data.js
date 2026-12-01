@@ -323,7 +323,6 @@ const ROOMS = [
     plan: [1, 3, 4, 1],
     description: 'A step into modernism architecture and the rise of new car models.',
     objects: [
-      { draw: 'car', x: 60, name: 'Red Ford car', story: TODO },
       { draw: 'shelf', x: 290, name: 'Wooden shelf', story: TODO },
       { draw: 'window', wall: 'right', x: 46, dy: 2 },
       { draw: 'window', wall: 'right', x: 291, dy: 3 },
@@ -335,6 +334,11 @@ const ROOMS = [
       { draw: 'table', wall: 'left', x: 74 },
       { draw: 'cabinet', wall: 'left', x: 290 },
       { draw: 'lamp', wall: 'left', x: 361, dy: -1 },
+      { draw: 'marston-mat', x: 21, dy: -2 },
+      { draw: 'marston-mat', x: 21, dy: -146 },
+      { draw: 'marston-mat', x: 157, dy: -1 },
+      { draw: 'marston-mat', x: 157, dy: -145 },
+      { draw: 'car', x: 60, name: 'Red Ford car', story: TODO },
     ],
   },
 ];
