@@ -158,6 +158,7 @@ const ROOMS = [
       { draw: 'table', wall: 'back', x: 200 },
       { draw: 'chair', wall: 'back', x: 275 },
       { draw: 'cookbook', x: 21, dy: -51, name: 'Cookbook', story: 'A flippable cookbook that contains recipes from the time. Can be interacted with in the physical museum.' },
+      { draw: 'shrine', wall: 'right', x: 20, name: 'Quezon Memorial Shrine', story: 'A display size of the Quezon Memorial Shrine to showcase its building history and structure.' },
     ],
   },
   {
@@ -175,7 +176,7 @@ const ROOMS = [
       { draw: 'bed', x: 40 },
       { draw: 'nightstand', x: 175 },
       { draw: 'lamp', x: 216 },
-      { draw: 'mannequin', x: 245, name: 'Dress on mannequin', story: TODO },
+      { draw: 'mannequin', x: 245, name: 'Dress on mannequin', story: 'Fashion style of women during the time' },
       { draw: 'sewing', x: 310, name: 'Sewing machine', story: 'Original Sewing Machine from the time and was restored to a condition where it can be displayed.' },
     ],
   },
