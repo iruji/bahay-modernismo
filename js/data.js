@@ -161,9 +161,7 @@ const ROOMS = [
       { draw: 'cabinet', x: 324 },
       { img: 'images/deco/entertainment-room-1-94mb-mx2ld41d.jpg', x: 27, y: -4, w: 220, h: 87.7, name: 'Coca cola', story: 'The rise of Coca Cola and futuristic structures.' },
       { img: 'images/deco/copy-of-16-glamour-groove-and-the-flicker-of-desire-2690x2800mm-mx2l6wbx.jpg', wall: 'back', x: 33, y: 36, w: 144, h: 149.8, name: 'Glamour, Groove, and the Flicker of Desire:Midcentury Pop Culture', story: 'Pop culture and the trends of the times.' },
-      { img: 'images/deco/img-4481-mx35nf7v.jpg', wall: 'back', x: 213, y: 53, w: 153, h: 114.8, name: 'Vinyl and Poster', story: 'One of the most popular forms of entertainment that allows people to listen to the music trends at the time such as classical music, jazz, and traditional Filipino songs.
-
-Original posters preserved to showcase the style during the 90\'s.' },
+      { img: 'images/deco/img-4481-mx35nf7v.jpg', wall: 'back', x: 213, y: 53, w: 153, h: 114.8, name: 'Vinyl and Poster', story: 'One of the most popular forms of entertainment that allows people to listen to the music trends at the time such as classical music, jazz, and traditional Filipino songs.Original posters preserved to showcase the style during the 90\'s.' },
       { draw: 'lamp', wall: 'back', x: 7 },
       { draw: 'plant', wall: 'back', x: 351, dy: -1 },
       { img: 'images/deco/img-4477-mx35nf3k.jpg', x: 274, y: -1, w: 110, h: 82.5, name: 'TV and Vinyl', story: 'One of the most popular forms of entertainment that allows people to listen to the music trends at the time such as classical music, jazz, and traditional Filipino songs.' },
