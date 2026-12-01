@@ -156,7 +156,7 @@ const ROOMS = [
     objects: [
       { draw: 'tv', x: 3, dy: 1 },
       { draw: 'cdplayer', x: 78 },
-      { draw: 'sofa', x: 148, dy: 1, name: 'Red leather armchair', story: TODO },
+      { draw: 'sofa', x: 148, dy: 1 },
       { draw: 'lamp', x: 294 },
       { draw: 'cabinet', x: 324 },
       { img: 'images/deco/entertainment-room-1-94mb-mx2ld41d.jpg', x: 27, y: -4, w: 220, h: 87.7, name: 'Coca cola', story: 'The rise of Coca Cola and futuristic structures.' },
