@@ -11,7 +11,7 @@
    1. SITE TEXT
    ============================================================ */
 const SITE = {
-  name: 'Bahay Modernismo',
+  name: 'The house that remembered',
   tagline: 'Step into the past with Bahay Modernismo, where every room has a story to tell about post-war Filipino life, from changing home deisngs to the culture that shaped a nation.',
   intro: 'A heritage house museum inside Quezon Memorial Circle that recreates a 1950s mid-century Filipino home, inspired by the Aquino family residence at 25 Times Street.',
   address: 'Quezon Memorial Circle, Elliptical Road, Barangay Central, Quezon City, Philippines',

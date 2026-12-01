@@ -36,7 +36,10 @@ a { color: var(--red); }
   background: var(--ink); color: var(--white); font-size: .85rem; }
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   padding: 10px max(16px, calc((100% - var(--max)) / 2)); background: var(--white); border-bottom: 3px double var(--ink); }
-.brand { font: 1.6rem 'Abril Fatface', Georgia, serif; color: var(--red); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { display: block; height: 72px; width: auto; }
+.brand span { font: 1.35rem/1.05 'Abril Fatface', Georgia, serif; color: var(--red); max-width: 10em; text-wrap: balance; }
+@media (max-width: 760px) { .brand img { height: 52px; } .brand span { font-size: 1.05rem; gap: 8px; } }
 .menu { display: none; font: 600 1rem Lora, serif; padding: 6px 14px; border: 3px solid var(--ink); background: var(--white); color: var(--ink); cursor: pointer; }
 nav { display: flex; align-items: center; gap: 4px; }
 nav a { text-decoration: none; color: var(--ink); font-weight: 600; padding: 6px 14px; border: 3px solid transparent; }
@@ -52,9 +55,11 @@ nav a.go.on { background: var(--teal); }
 /* ----- Home ----- */
 .hero { position: relative; background: var(--mustard); border-bottom: 3px solid var(--ink); }
 .hero-img { display: block; width: 100%; height: clamp(420px, 56vw, 660px); object-fit: cover; object-position: 50% 85%; }
-.hero-txt { position: absolute; top: 40px; left: max(20px, calc((100% - var(--max)) / 2)); max-width: 420px; background: var(--white); border: 4px double var(--ink); padding: 28px; box-shadow: 8px 8px 0 var(--ink); }
+.hero-txt { position: absolute; top: 40px; left: max(20px, calc((100% - var(--max)) / 2)); max-width: 460px; background: var(--white); border: 4px double var(--ink); padding: 28px; box-shadow: 8px 8px 0 var(--ink); }
 .hero.noimg { padding: 40px max(20px, calc((100% - var(--max)) / 2)); } .hero.noimg .hero-txt { position: static; }
 .hero-txt { background: var(--white); border: 4px double var(--ink); padding: 28px; }
+.hero-txt h1 { font-size: clamp(2.2rem, 4.2vw, 3rem); line-height: 1.05; text-wrap: balance; margin: 2px 0 0; }   /* two even lines that fit the box */
+.hero-txt .lead { font-size: 1.1rem; margin: 12px 0 20px; }
 .frame { border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); background: var(--white); }
 .frame figcaption { font-style: italic; font-size: .9rem; padding: 6px 12px; border-top: 3px solid var(--ink); }
 .rings { height: 28px; border-bottom: 3px solid var(--ink); background-color: var(--paper);
