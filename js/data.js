@@ -89,10 +89,12 @@ const ROOMS = [
     objects: [
       { draw: 'window', x: 100 },
       { draw: 'plant', x: 20 },
+      { draw: 'marston-mat', wall: 'right', x: 23, dy: -3, name: 'Marston Mat Wall', story: 'Reminiscent of post-Filipino home and the ability to use existing material at the time can be built into a home.' },
       { draw: 'table', x: 90, dy: 1, name: 'Entry table', story: TODO },
       { draw: 'lamp', x: 188, dy: -3, name: 'Lamp', story: TODO },
       { draw: 'door', wall: 'back', x: 175, name: 'Yellow front door', story: TODO },
       { img: 'images/deco/entrance-13-9mb-mx2l8hve.jpg', x: 215, y: -25, w: 115, h: 214.2, name: 'About the Museum', story: TODO },
+      { draw: 'marston-mat', wall: 'right', x: 290, dy: -4, name: 'Marston Mat Wall', story: 'Reminiscent of post-Filipino home and the ability to use existing material at the time can be built into a home.' },
     ],
   },
   {
@@ -127,12 +129,13 @@ const ROOMS = [
     plan: [4, 1, 1, 1],
     description: 'The entertainment room reflects the post-war optimism of the 1950s, when Filipinos embraced new forms of leisure and entertainment through radio, rock-and-roll, cinema, and the newly introduced television. Its atmosphere captures a period of renewed prosperity and modern living, when the home became a space for relaxation, social gatherings, and cultural expression.',
     objects: [
-      { draw: 'tv', x: 3, dy: 1, name: 'Vintage television', story: TODO },
-      { draw: 'cdplayer', x: 78, name: 'CD player', story: TODO },
-      { draw: 'sofa', x: 148, dy: 1, name: 'Red leather armchair', story: TODO },
-      { draw: 'lamp', x: 251, name: 'Lamp', story: TODO },
-      { draw: 'cabinet', x: 280, name: 'Stereo console', story: TODO },
+      { draw: 'tv', x: 3, dy: 1 },
+      { draw: 'cdplayer', x: 78 },
+      { draw: 'sofa', x: 148, dy: 1 },
+      { draw: 'lamp', x: 251 },
+      { draw: 'cabinet', x: 280 },
       { img: 'images/deco/entertainment-room-1-94mb-mx2ld41d.jpg', wall: 'back', x: 44, y: 36, w: 291, h: 115.9, name: 'Entertainment room infographic', story: TODO },
+      { img: 'images/deco/copy-of-18-1015-x-389mm-mx40whmn.jpg', x: 10, y: 8, w: 152, h: 61.8, name: 'Polaroid Infographic', story: TODO },
     ],
   },
   {
