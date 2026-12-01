@@ -112,8 +112,8 @@ const ROOMS = [
       { draw: 'table', x: 160 },
       { draw: 'tv', x: 240, name: 'Remake TV', story: 'An inspired remake of the television before with videos playing from the 1950s.' },
       { draw: 'panel', x: 318 },
-      { draw: 'lamp', x: 146, name: 'Arc floor lamp', story: TODO },
-      { img: 'images/deco/living-room-881kb-mx2lchmw.jpg', wall: 'back', x: 7, y: 35, w: 200, h: 102.7, name: 'Broadcasting Modernity', story: TODO },
+      { draw: 'lamp', x: 146 },
+      { img: 'images/deco/living-room-881kb-mx2lchmw.jpg', wall: 'back', x: 7, y: 35, w: 200, h: 102.7, name: 'Broadcasting Modernity', story: 'Wall art that explains the television and consumer culture of the era.' },
     ],
   },
   {
